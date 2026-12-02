@@ -79,37 +79,60 @@ def ler_rpa(ws):
     return out
 
 
-# Agrupa as abas em meses: abas semanais seguidas da aba de total que fecha o mês.
-grupos, atual = [], {"semanas": [], "total": None}
-comecou = False
+# Agrupa as abas por mês sem depender da ordem delas na planilha:
+# - aba semanal: o mês vem da data no nome ("03 11", "06 01 2026 OK", "03022026");
+# - aba de total com mês no nome ("Total 10 2026"): esse mês;
+# - aba de total sem mês no nome (ex.: "Total"): vai para um mês que tem abas semanais e nenhum total,
+#   escolhido pelas datas escritas nas observações (ex.: "Noturno dia 28/08") e, no empate, pela posição.
+semanas = collections.defaultdict(list)   # mes -> [(data, aba)]
+totais, sem_mes, comecou, ultimo_mes = {}, [], False, None
 for ws in wb.worksheets:
     nome = ws.title.strip()
     eh_total = bool(re.match(r"(total|todos)", nome, re.I))
-    if not comecou:
-        d = data_aba(nome)
-        if not (d and d.year == ANO) and not (eh_total and str(ANO) in nome):
+    if not comecou:  # abas de anos anteriores não trazem o ano no nome: começa na primeira que traz
+        if str(ANO) not in nome:
             continue
         comecou = True
     if eh_total:
-        atual["total"] = ws
-        grupos.append(atual)
-        atual = {"semanas": [], "total": None}
+        m = re.search(r"(\d{2})\s*(\d{4})", nome)
+        if m:
+            totais[f"{m.group(2)}-{m.group(1)}"] = ws
+        else:
+            sem_mes.append((ws, ultimo_mes))
     else:
         d = data_aba(nome)
         if d:
-            atual["semanas"].append((d, ws))
-if atual["semanas"]:
-    grupos.append(atual)
+            semanas[f"{d.year}-{d.month:02d}"].append((d, ws))
+            ultimo_mes = f"{d.year}-{d.month:02d}"
+
+
+def meses_citados(ws):
+    c = collections.Counter()
+    for x in ler_rpa(ws):
+        for dd, mm in re.findall(r"\b(\d{1,2})[/.](\d{1,2})\b", x["obs"]):
+            if 1 <= int(dd) <= 31 and 1 <= int(mm) <= 12:
+                c[f"{ANO}-{int(mm):02d}"] += 1
+    return c
+
+
+for ws, mes_antes in sem_mes:
+    livres = [m for m in sorted(semanas) if m not in totais]
+    if not livres:
+        continue
+    cit = meses_citados(ws)
+    def nota(m):
+        a, mm = int(m[:4]), int(m[5:])
+        anterior = f"{a}-{mm - 1:02d}" if mm > 1 else f"{a - 1}-12"
+        return (cit.get(m, 0) + 0.5 * cit.get(anterior, 0), 1 if m == mes_antes else 0)
+    escolhido = max(livres, key=nota)
+    if nota(escolhido) == (0, 0):
+        continue
+    totais[escolhido] = ws
+
+grupos = [{"mes": m, "semanas": semanas.get(m, []), "total": totais.get(m)} for m in sorted(set(semanas) | set(totais))]
 
 for g in grupos:
-    datas = [d for d, _ in g["semanas"]]
-    if g["total"] is not None and re.search(r"(\d{2})\s*(\d{4})", g["total"].title):
-        m = re.search(r"(\d{2})\s*(\d{4})", g["total"].title)
-        mes = f"{m.group(2)}-{m.group(1)}"
-    elif datas:
-        mes = collections.Counter(f"{d.year}-{d.month:02d}" for d in datas).most_common(1)[0][0]
-    else:
-        continue
+    mes = g["mes"]
     if mes[:4] != str(ANO):
         continue
     regs = ler_rpa(g["total"]) if g["total"] is not None else []
