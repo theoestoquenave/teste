@@ -296,6 +296,7 @@
   .checklist-row{ display:flex; align-items:center; gap:10px; padding:9px 11px; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); cursor:pointer; }
   .checklist-row.is-comprado{ background:var(--good-soft); border-color:var(--good); }
   .checklist-row input[type=checkbox]{ width:16px; height:16px; flex:none; accent-color:var(--accent); }
+  .checklist-row input[type=checkbox]:disabled{ opacity:.5; cursor:wait; }
   .checklist-nome{ flex:1; font-size:13.5px; }
   .checklist-row.is-comprado .checklist-nome{ text-decoration:line-through; color:var(--text-secondary); }
   .checklist-qtd{ width:64px; text-align:right; font-size:12.5px; color:var(--text-secondary); flex:none; }
@@ -4704,7 +4705,18 @@ function openOrcamentoChecklistModal(orcamentoId){
     var progressEl = document.getElementById('checklist-progress');
     if(progressEl) progressEl.textContent = n+' de '+(orc.itens||[]).length+' itens já comprados.';
     renderOrcamentosTable();
-    await persist();
+    // pedido do usuário, 2026-12-03: marcar vários itens muito rápido, um atrás do outro, fazia
+    // dois persist() rodarem ao mesmo tempo — a plataforma resolve esse conflito recarregando a
+    // aba pra versão vencedora, e o check que ainda estava salvando podia se perder nessa troca.
+    // Trava os checkboxes enquanto salva, pra nunca ter dois persist() em voo ao mesmo tempo;
+    // o checkbox volta a responder assim que o salvamento anterior terminar.
+    var todos = document.querySelectorAll('#checklist-wrap .checklist-check');
+    todos.forEach(function(x){ x.disabled = true; });
+    try{
+      await persist();
+    }finally{
+      todos.forEach(function(x){ x.disabled = false; });
+    }
   });
   document.getElementById('checklist-fechar').addEventListener('click', closeModal);
 }
