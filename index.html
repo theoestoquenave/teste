@@ -2352,6 +2352,12 @@ async function gerarPlanilhaFornecedorXlsx(unidade, mes, itensPedido){
       const linha = codigosLanc[codigo];
       qtdPorLinhaLanc[linha] = (qtdPorLinhaLanc[linha] || 0) + qtd;
       eanQtdLanc[codigo] = (eanQtdLanc[codigo] || 0) + qtd;
+      // A aba "Lançamentos 2026" do fornecedor não alimenta o RESUMO da
+      // planilha (conferido em 07/12/2026 — nenhuma fórmula de lá puxa
+      // dessa aba) — sem este aviso, um item que só existe ali parece ter
+      // sumido da exportação, mesmo estando corretamente preenchido.
+      const nomeProduto = (CATALOGO_BANHO.find(c => String(c.ean) === codigo) || {}).produto || codigo;
+      avisos.push(`"${nomeProduto}" foi incluído na aba "Lançamentos 2026" do fornecedor, não na aba principal "ITENS" — essa aba não soma no RESUMO, confira manualmente antes de enviar.`);
     } else {
       avisos.push(`Código ${codigo} do pedido não foi encontrado na planilha do fornecedor — não incluído no arquivo.`);
     }
@@ -2497,14 +2503,18 @@ async function exportarPlanilhaDrive(){
     const link = resultado.payload && resultado.payload.viewUrl;
 
     if (avisos.length){
-      toast(`Salvo no Drive, com aviso: ${avisos[0]}`, 'error');
+      toast(`Salvo no Drive, com ${avisos.length} aviso(s) — confira abaixo.`, 'error');
     } else {
       toast(`Planilha salva no Google Drive (pasta "${PASTA_DRIVE_PEDIDOS}").`, 'success');
     }
     if (statusEl){
-      statusEl.innerHTML = link
+      const linkHtml = link
         ? `<a href="${link}" target="_blank" rel="noopener">Abrir "${nomeArquivo}" no Drive</a>`
         : `Salvo como "${nomeArquivo}".`;
+      const avisosHtml = avisos.length
+        ? `<ul style="margin:6px 0 0; padding-left:18px; color:var(--pending);">${avisos.map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ul>`
+        : '';
+      statusEl.innerHTML = linkHtml + avisosHtml;
     }
   }catch(err){
     const msg = mensagemErroDrive(err);
