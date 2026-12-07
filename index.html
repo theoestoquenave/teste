@@ -1865,10 +1865,22 @@ function setupExport(){
   exRange = wireFiltroPeriodo('ex-data', rangeDoMes(mesAtual()), renderExport);
 }
 
-function pedidoAprovadoExport(){
+// Uma unidade pode ter mais de um pedido Aprovado (um por mês de
+// referência) caindo dentro do período selecionado — todos entram na
+// exportação, não só o primeiro (bug corrigido em 07/12/2026: um produto
+// pedido só no mês mais recente sumia da planilha porque só o pedido mais
+// antigo do período era considerado).
+function pedidosAprovadosExport(){
   const unidade = document.getElementById('ex-unidade').value;
-  return pedidosState.pedidosBanho.find(p => p.unidade === unidade && p.status === 'Aprovado' &&
+  return pedidosState.pedidosBanho.filter(p => p.unidade === unidade && p.status === 'Aprovado' &&
     (rangeVazio(exRange) || dataNoRange(dataAprovacaoISO(p.dataAprovacao), exRange)));
+}
+
+function quantidadePedidaSoma(pedidos, produto){
+  return pedidos.reduce((soma, p) => {
+    const it = (p.itens||[]).find(i => i.produto === produto);
+    return soma + (it ? Number(it.quantidade||0) : 0);
+  }, 0);
 }
 
 // Só itens com código confirmado no catálogo do fornecedor principal E não
@@ -1876,11 +1888,10 @@ function pedidoAprovadoExport(){
 function computeExportRows(){
   const unidade = document.getElementById('ex-unidade').value;
   document.getElementById('ex-codigo').textContent = unidade ? unidadeCodigo(unidade) : '—';
-  const pedido = pedidoAprovadoExport();
+  const pedidos = pedidosAprovadosExport();
   const somenteFornecedor = CATALOGO_BANHO.filter(c => c.ean && !c.outroFornecedor);
   return somenteFornecedor.map(item => {
-    const it = pedido ? pedido.itens.find(i => i.produto === item.produto) : null;
-    const qtd = it ? Number(it.quantidade||0) : 0;
+    const qtd = quantidadePedidaSoma(pedidos, item.produto);
     const caixas = item.mult ? qtd / item.mult : 0;
     const total = qtd * (item.preco||0);
     return { ...item, qtd, caixas, total };
@@ -1891,11 +1902,10 @@ function computeExportRows(){
 // descartáveis, itens ainda sem fornecedor confirmado) — nunca entram na
 // planilha oficial do fornecedor principal, aparecem só aqui.
 function computeExportRowsOutro(){
-  const pedido = pedidoAprovadoExport();
+  const pedidos = pedidosAprovadosExport();
   const outros = CATALOGO_BANHO.filter(c => c.outroFornecedor);
   return outros.map(item => {
-    const it = pedido ? pedido.itens.find(i => i.produto === item.produto) : null;
-    const qtd = it ? Number(it.quantidade||0) : 0;
+    const qtd = quantidadePedidaSoma(pedidos, item.produto);
     const total = qtd * (item.preco||0);
     return { ...item, qtd, total };
   });
@@ -2449,9 +2459,8 @@ async function exportarPlanilhaDrive(){
   const btn = document.getElementById('ex-baixar-drive');
   const statusEl = document.getElementById('ex-drive-status');
   const unidade = document.getElementById('ex-unidade').value;
-  const pedido = pedidoAprovadoExport();
-  const mes = pedido ? pedido.mes : null;
-  if (!unidade || !mes){ toast('Escolha a unidade e um pedido aprovado primeiro.', 'error'); return; }
+  const temPedidoAprovado = pedidosAprovadosExport().length > 0;
+  if (!unidade || !temPedidoAprovado){ toast('Escolha a unidade e um pedido aprovado primeiro.', 'error'); return; }
 
   const itensPedido = computeExportRows().filter(r => r.qtd > 0).map(r => ({ ean: r.ean, quantidade: r.qtd }));
   if (!itensPedido.length){ toast('Não há itens aprovados pra exportar ainda.', 'error'); return; }
