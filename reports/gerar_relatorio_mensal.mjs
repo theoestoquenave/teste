@@ -44,6 +44,7 @@ function parseArgs() {
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--out') out.outDir = args[++i];
     if (args[i] === '--mes') out.mes = args[++i];
+    if (args[i] === '--label-mes') out.labelMes = args[++i];
   }
   return out;
 }
@@ -104,14 +105,16 @@ function serveStatic(root, port) {
 }
 
 async function main() {
-  const { outDir: outDirArg, mes: mesArg } = parseArgs();
+  const { outDir: outDirArg, mes: mesArg, labelMes: labelMesArg } = parseArgs();
   const outDir = path.resolve(outDirArg || path.join(__dirname, 'saida'));
   fs.mkdirSync(outDir, { recursive: true });
 
   const hoje = new Date();
   const mes = mesArg || `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}`;
-  const mesLbl = mesLabel(mes);
-  const mesLblArquivo = mesLabelArquivo(mes);
+  // --label-mes sobrescreve só o texto/nome do arquivo, mantendo --mes como consulta real
+  const mesParaLabel = labelMesArg || mes;
+  const mesLbl = mesLabel(mesParaLabel);
+  const mesLblArquivo = mesLabelArquivo(mesParaLabel);
 
   const port = 8700 + Math.floor(Math.random() * 200);
   const server = await serveStatic(REPO_ROOT, port);
