@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
 """
 Rotina semanal: puxa os serviços de CLÍNICA executados na TecPet desde o último
-lançamento já importado, e gera o HTML atualizado do painel.
+lançamento já importado, e gera um JSON com os lançamentos novos a inserir.
 
 Uso:
-  python3 -I atualizar_painel_semanal.py <html_atual> <html_saida>
+  python3 -I atualizar_painel_semanal.py <html_atual> <ja_importados.json> <novos_saida.json>
 
 <html_atual>: arquivo local com o HTML completo do painel (ex.: o arquivo salvo
-              por um `Artifact read` da URL do painel ao vivo).
-<html_saida>: onde escrever o HTML já atualizado, pronto pra publicar.
+              por um `Artifact read` da URL do painel ao vivo) — usado só pra ler
+              o catálogo tiposServico (grupo/multiplicador de cada serviço).
+<ja_importados.json>: array JSON com os lançamentos já importados por essa rotina
+              anteriormente (subtipo=="servico" com a nota de importação da TecPet) —
+              lido do banco de dados do artefato (lancamentos_chunks), não do HTML
+              (desde 2026-12-03 o histórico de lançamentos vive só no banco).
+<novos_saida.json>: onde escrever o array JSON com os lançamentos NOVOS a inserir
+              no banco (não é o histórico completo, só a diferença).
 
 Autenticação: espera que a rede do ambiente já injete o header Authorization
 (Bearer) nas chamadas para api.tec.pet via Segredo de Rede — não lê nenhum
 .env nem token daqui. Só NÃO roda sem essa configuração (a chamada volta 401).
 
-Não publica nada sozinho: só gera o arquivo de saída. Quem publica é o agente
-que chama este script, via Artifact tool.
+Não escreve no banco nem publica nada sozinho: só gera o arquivo de saída com
+os lançamentos novos. Quem grava no banco é o agente que chama este script,
+via ArtifactData (acrescentando aos chunks de lancamentos_chunks, do mesmo jeito
+que salvarNovosLancamentos() faz no JS da página).
 
 Reconferência retroativa: além de avançar a partir da última data já
 importada, a rotina sempre reconfere os últimos RETRO_DIAS dias (mesmo que já
@@ -26,10 +34,13 @@ o id do agendamento/serviço na TecPet, a reconferência compara contagens por
 (unidade, tipoServico, data) entre o que já está importado nessa janela e o
 que a API retorna agora, e só insere a diferença (nunca remove nada).
 """
-import sys, os, json, random, time, urllib.request, urllib.error
+import sys, os, json, random, time, urllib.request, urllib.error, urllib.parse
 from datetime import date, timedelta
+from collections import Counter
 
 TECPET_BASE = 'https://api.tec.pet/v1'
+PREFIXO_NOTA = 'Importado da API TecPet (clínica) — '
+RETRO_DIAS = 10  # reconfere sempre essa janela final, mesmo já importada (ver docstring)
 
 def http_get_json(url, headers):
     req = urllib.request.Request(url, headers=headers)
@@ -59,8 +70,6 @@ def tecpet_get(pathname, shop=None, params=None, tries=4):
             time.sleep(1.5 * (2 ** i))
     raise RuntimeError(f'falha de rede em {pathname}: {last_err}')
 
-import urllib.parse
-
 def find_matching_bracket(text, open_pos):
     assert text[open_pos] == '['
     depth = 0; i = open_pos; in_string = False; escape = False; n = len(text)
@@ -85,7 +94,7 @@ def extract_array(content, key):
         raise ValueError(f'esperava ocorrência única de {key}')
     arr_open = idx + len(key) - 1
     arr_close = find_matching_bracket(content, arr_open)
-    return arr_open, arr_close, json.loads(content[arr_open:arr_close+1])
+    return json.loads(content[arr_open:arr_close+1])
 
 def janelas(de, ate, dias=92):
     out = []
@@ -107,28 +116,25 @@ def rand_suffix(k=5):
     return ''.join(random.choice(BASE36) for _ in range(k))
 
 def main():
-    if len(sys.argv) != 3:
-        print('uso: atualizar_painel_semanal.py <html_atual> <html_saida>', file=sys.stderr)
+    if len(sys.argv) != 4:
+        print('uso: atualizar_painel_semanal.py <html_atual> <ja_importados.json> <novos_saida.json>', file=sys.stderr)
         sys.exit(2)
-    src, dst = sys.argv[1], sys.argv[2]
+    html_path, importados_path, dst = sys.argv[1], sys.argv[2], sys.argv[3]
 
-    with open(src, encoding='utf-8') as f:
+    with open(html_path, encoding='utf-8') as f:
         content = f.read()
-
-    lanc_open, lanc_close, lancamentos = extract_array(content, '"lancamentos":[')
-    _, _, tipos_servico = extract_array(content, '"tiposServico":[')
+    tipos_servico = extract_array(content, '"tiposServico":[')
     catalogo = {t['nome']: t for t in tipos_servico}
 
-    RETRO_DIAS = 10  # reconfere sempre essa janela final, mesmo já importada (ver docstring)
-
-    PREFIXO_NOTA = 'Importado da API TecPet (clínica) — '
-    importados = [l for l in lancamentos if l.get('subtipo') == 'servico' and (l.get('nota') or '').startswith(PREFIXO_NOTA)]
+    with open(importados_path, encoding='utf-8') as f:
+        importados = json.load(f)
+    importados = [l for l in importados if l.get('subtipo') == 'servico' and (l.get('nota') or '').startswith(PREFIXO_NOTA)]
     datas_importadas = [l['data'] for l in importados]
     if datas_importadas:
         ultima = date.fromisoformat(max(datas_importadas))
     else:
-        # fallback: nunca rodou isso aqui ainda — não deveria acontecer em uso normal
-        ultima = date.fromisoformat(max(l['data'] for l in lancamentos if l.get('subtipo') == 'servico'))
+        raise RuntimeError('ja_importados.json não tem nenhum lançamento com o prefixo da TecPet — confira se o arquivo passado está certo (não deveria acontecer em uso normal).')
+
     ate = date.today() - timedelta(days=1)  # até ontem, pra não pegar dia incompleto
     avanco = ultima + timedelta(days=1)
     retro = ate - timedelta(days=RETRO_DIAS - 1)
@@ -142,12 +148,11 @@ def main():
     if desde > ate:
         print('Nada a fazer — já está em dia.')
         with open(dst, 'w', encoding='utf-8') as f:
-            f.write(content)
+            f.write('[]')
         return
 
     # contagem do que já está importado dentro da janela reconferida, por chave
     # (unidade, tipoServico, data) — usada pra só inserir a diferença, nunca duplicar
-    from collections import Counter
     ja_importado = Counter(
         (l['unidade'], l['tipoServico'], l['data'])
         for l in importados
@@ -218,31 +223,23 @@ def main():
         }
         novos.append(j)
 
-    parts = []
-    for l in novos:
-        j = json.dumps(l, ensure_ascii=False, separators=(',', ':'))
-        if '<' in j:
-            raise ValueError('valor inseguro contendo "<": ' + j)
-        parts.append(j)
+    # checagem de segurança: esta rotina só deve gerar lançamentos de serviço sem itens
+    # (não afeta saldo/valor em estoque) — se algum vier com itens, algo mudou e é
+    # melhor abortar do que gravar algo que mexeria no saldo sem revisão.
+    com_itens = [j['id'] for j in novos if j.get('itens')]
+    if com_itens:
+        raise RuntimeError(f'ABORTADO: {len(com_itens)} lançamento(s) novo(s) viriam com itens (afetam saldo/valor em estoque) — isso não deveria acontecer nesta rotina.')
 
-    if parts:
-        insercao = ',' + ','.join(parts)
-        new_content = content[:lanc_close] + insercao + content[lanc_close:]
-    else:
-        new_content = content
-
-    # checagem de segurança: lançamentos com itens (afetam saldo/valor em estoque) não podem mudar
-    def com_itens(lancs):
-        return sorted(l['id'] for l in lancs if l.get('itens'))
-    lanc_open2, lanc_close2, lancamentos_final = extract_array(new_content, '"lancamentos":[')
-    if com_itens(lancamentos) != com_itens(lancamentos_final):
-        raise RuntimeError('ABORTADO: a atualização mexeria em lançamentos que afetam o saldo/valor em estoque — isso não deveria acontecer nesta rotina.')
+    for j in novos:
+        texto = json.dumps(j, ensure_ascii=False, separators=(',', ':'))
+        if '<' in texto:
+            raise ValueError('valor inseguro contendo "<": ' + texto)
 
     with open(dst, 'w', encoding='utf-8') as f:
-        f.write(new_content)
+        json.dump(novos, f, ensure_ascii=False, separators=(',', ':'))
 
-    print(f'Lançamentos antes: {len(lancamentos)} | depois: {len(lancamentos_final)}')
-    print(f'Arquivo atualizado escrito em: {dst}')
+    print(f'Lançamentos novos gerados: {len(novos)}')
+    print(f'Arquivo de saída (só os novos, pra acrescentar ao banco): {dst}')
 
 if __name__ == '__main__':
     main()
