@@ -1,7 +1,8 @@
 <meta name="dash-one-writer">
 <style>
   .cz { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
-  .cz h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .cz h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; color: var(--nave-azul); }
+  #topo { border-top: 6px solid var(--nave-azul); padding-top: var(--cds-pad-md); }
   .cz h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
   .cz h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
   .cz p { margin: 0; }
@@ -50,10 +51,11 @@
   .cz-btn:disabled { opacity: .5; cursor: default; }
   .cz-empty { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: 8px 0; }
   .cz-delta { font-size: var(--cds-font-size-caption); }
-  #dash-root { --cz-c1: var(--cds-chart-series-1, #2a78d6); --cz-c2: var(--cds-chart-series-2, #c8551e); --cz-c3: var(--cds-chart-muted, #9aa); }
+  /* cores da Nave (logo): azul-petróleo e rosa */
+  #dash-root { --nave-azul: light-dark(#0188a4, #3bb8d0); --nave-rosa: light-dark(#c76293, #e488b4); --cz-c1: var(--nave-azul); --cz-c2: var(--nave-rosa); --cz-c3: var(--cds-chart-muted, #9aa); }
   .cz-tabs { display: flex; gap: var(--cds-gap-xs); border-bottom: 1px solid var(--color-border-line); flex-wrap: wrap; }
   .cz-tabs button { font: inherit; font-size: var(--cds-font-size-body); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--color-fg-muted); padding: 8px 12px; cursor: pointer; margin-bottom: -1px; }
-  .cz-tabs button[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .cz-tabs button[aria-selected="true"] { color: var(--nave-azul); border-bottom-color: var(--nave-azul); font-weight: var(--cds-font-weight-medium); }
   .cz-tabs button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
   .cz-panel { display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
   @media print { .cz-tablewrap.cz-tall { max-height: none; overflow: visible; } .cz-nav, .cz-tabs { display: none; } #freelancers { break-before: page; } }

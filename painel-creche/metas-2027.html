@@ -8,16 +8,16 @@
 /* VOICE work: plano comercial anual para a dona do negócio
    IDEA quadro de horários suíço: o ano como uma tabela de partidas, cada mês com sua meta e suas datas
    PICTURE barras empilhadas de 12 meses (hotel + creche) contra a linha do custo fixo, com as férias e feriados marcados embaixo de cada mês
-   COLOUR branco, preto, vermelho sinal (hotel), cinza (creche); noite #0e0e0e
+   COLOUR cores da Nave: azul-petróleo #0188a4 (hotel, destaques) e rosa #c76293 (creche, alertas) sobre branco; noite #0e0e0e
    TYPE Archivo largo 800 + Archivo
    LAYOUT laptop: título e números à esquerda/direita, gráfico na largura toda; celular: título, números, gráfico, tabela empilhada */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#5d5d5d,#a9a9a9);--line:light-dark(#dcdcdc,#2c2c2c);--red:light-dark(#e4002b,#ff4a5f);--grey:light-dark(#9b9b9b,#6f6f6f);--soft:light-dark(#f4f4f4,#181818);--good:light-dark(#0a7d3a,#4fd18a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#5d5d5d,#a9a9a9);--line:light-dark(#dcdcdc,#2c2c2c);--red:light-dark(#0188a4,#3bb8d0);--grey:light-dark(#c76293,#e488b4);--soft:light-dark(#eef7f9,#13232a);--good:light-dark(#0a7d3a,#4fd18a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.top{border-top:8px solid var(--ink)}
+.top{border-top:8px solid var(--red)}
 .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
 h1{font-stretch:112%;font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
 h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px}
@@ -40,7 +40,7 @@ th{font-weight:600;text-align:left;font-size:13px;color:var(--mute);border-botto
 td{border-bottom:1px solid var(--line);padding:9px 8px 9px 0;vertical-align:top}
 td.n,th.n{text-align:right;white-space:nowrap}
 td.m{font-weight:600;white-space:nowrap}
-.low td.meta{color:var(--red);font-weight:600}
+.low td.meta{color:var(--grey);font-weight:600}
 .tag{display:inline-block;font-size:12px;line-height:1;padding:4px 6px;margin:0 4px 4px 0;border:1px solid var(--line);white-space:nowrap}
 .tag.f{border-color:var(--red);color:var(--red)}.tag.v{background:var(--soft)}
 .cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-top:2px solid var(--ink)}
@@ -93,7 +93,7 @@ td.m{font-weight:600;white-space:nowrap}
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Cronograma de faturamento</h2>
-  <p class="sub">Faturas pelo mês de vencimento, como na Projeção financeira do TecPet. Em vermelho, os meses que ficam na meta mínima de R$ 11 mil (custo fixo de R$ 10 mil mais R$ 1 mil de folga).</p>
+  <p class="sub">Faturas pelo mês de vencimento, como na Projeção financeira do TecPet. Em rosa, os meses que ficam na meta mínima de R$ 11 mil (custo fixo de R$ 10 mil mais R$ 1 mil de folga).</p>
   <div class="scroll"><table class="stack" id="tab">
     <thead><tr><th>Mês</th><th class="n">Hotel</th><th class="n">Creche</th><th class="n">Meta</th><th class="n">Acumulado</th><th class="n">% ano</th><th class="n">2026</th><th>Datas que ajudam</th></tr></thead>
     <tbody></tbody>
@@ -102,7 +102,7 @@ td.m{font-weight:600;white-space:nowrap}
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Calendário de oportunidades 2027</h2>
-  <p class="sub">Feriados nacionais e de São Paulo, pontes, férias escolares e datas pet. Feriado prolongado em vermelho, com o número de noites que dá para vender.</p>
+  <p class="sub">Feriados nacionais e de São Paulo, pontes, férias escolares e datas pet. Feriado prolongado em azul, com o número de noites que dá para vender.</p>
   <div class="cal" id="cal"></div>
   <p class="note">Férias escolares são aproximadas. Confirme no calendário da rede estadual de SP e das escolas particulares da região quando sair.</p>
 </div></section>
