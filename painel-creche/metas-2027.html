@@ -1,0 +1,236 @@
+<title>Metas e campanhas 2027</title>
+<meta name="claude:search" content="Plano de faturamento de 2027 da creche e do hotel pet do Tatuapé, com meta anual de R$ 200 mil dividida por mês entre hotel e creche (creche mais forte em julho e mais fraca em dezembro) e uma meta mínima mensal de R$ 11 mil acima do custo fixo. Mostra um gráfico de barras do ano, um calendário de feriados, férias e datas comemorativas de 2027 e ideias de campanhas para bater ou superar a meta. Parece um quadro de metas ou plano comercial anual.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;112,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: plano comercial anual para a dona do negócio
+   IDEA quadro de horários suíço: o ano como uma tabela de partidas, cada mês com sua meta e suas datas
+   PICTURE barras empilhadas de 12 meses (hotel + creche) contra a linha do custo fixo, com as férias e feriados marcados embaixo de cada mês
+   COLOUR branco, preto, vermelho sinal (hotel), cinza (creche); noite #0e0e0e
+   TYPE Archivo largo 800 + Archivo
+   LAYOUT laptop: título e números à esquerda/direita, gráfico na largura toda; celular: título, números, gráfico, tabela empilhada */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#5d5d5d,#a9a9a9);--line:light-dark(#dcdcdc,#2c2c2c);--red:light-dark(#e4002b,#ff4a5f);--grey:light-dark(#9b9b9b,#6f6f6f);--soft:light-dark(#f4f4f4,#181818);--good:light-dark(#0a7d3a,#4fd18a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:8px solid var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px}
+h3{font-size:17px;font-weight:600;margin:0 0 4px}
+.lede{font-size:17px;max-width:62ch;margin:0;color:var(--ink)}
+.sub{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5em,1fr));gap:0 16px;border-top:2px solid var(--ink)}
+.kpi{padding:12px 12px 10px 0;border-bottom:1px solid var(--line)}
+.kpi b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(22px,2.1vw,28px);line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi.r b{color:var(--red)}
+.fig{position:relative;height:clamp(360px,42vw,460px);margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Archivo,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mute);margin:14px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:600;text-align:left;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 8px 6px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:9px 8px 9px 0;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.m{font-weight:600;white-space:nowrap}
+.low td.meta{color:var(--red);font-weight:600}
+.tag{display:inline-block;font-size:12px;line-height:1;padding:4px 6px;margin:0 4px 4px 0;border:1px solid var(--line);white-space:nowrap}
+.tag.f{border-color:var(--red);color:var(--red)}.tag.v{background:var(--soft)}
+.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-top:2px solid var(--ink)}
+.mon{padding:14px 0;border-bottom:1px solid var(--line)}
+.mon h3{display:flex;justify-content:space-between;gap:12px}
+.mon h3 small{font-weight:400;color:var(--mute);font-size:14px;white-space:nowrap}
+.ev{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;padding:5px 0;font-size:15px}
+.ev b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev em{font-style:normal;color:var(--mute);display:block;font-size:14px}
+.ev.f b{color:var(--red)}
+.camps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;border-top:2px solid var(--ink)}
+.camp{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px}
+.camp .when{font-stretch:112%;font-weight:800;font-size:20px;line-height:1.1;color:var(--red)}
+.camp p{margin:4px 0 0}
+.camp .pot{font-size:14px;color:var(--mute);margin-top:6px}
+.camp .pot b{color:var(--good);font-weight:600}
+.groups{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.groups button{font:inherit;font-size:14px;padding:8px 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.groups button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.groups button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px 28px;margin-top:20px;padding-top:14px;border-top:2px solid var(--ink)}
+.sum div b{display:block;font-stretch:112%;font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+.sum div span{font-size:14px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.head{grid-template-columns:1fr}.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cal,.camps{grid-template-columns:1fr}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}.stack td.n{text-align:right}}
+</style>
+
+<header class="band top"><div class="wrap head">
+  <div>
+    <h1>Metas 2027: R$ 200 mil com nenhum mês abaixo de R$ 11 mil</h1>
+    <p class="lede">Hotel faz R$ 134 mil seguindo a curva de 2026, e a creche R$ 66 mil: R$ 5.500 por mês, com R$ 6.500 em julho e R$ 4.500 em dezembro. Janeiro, julho e dezembro somam 41% da meta. Maio, junho e setembro ficam na meta mínima de R$ 11 mil, só R$ 1 mil acima do custo fixo, e precisam de campanha.</p>
+  </div>
+  <div class="kpis">
+    <div class="kpi r"><b>R$ 200 mil</b><span>meta do ano</span></div>
+    <div class="kpi"><b>R$ 134 mil</b><span>hotel (67%)</span></div>
+    <div class="kpi"><b>R$ 66 mil</b><span>creche, média R$ 5.500/mês</span></div>
+    <div class="kpi"><b>R$ 11 mil</b><span>meta mínima por mês (custo fixo R$ 10 mil)</span></div>
+    <div class="kpi"><b>+16 a 25%</b><span>sobre 2026 (R$ 160 a 172 mil)</span></div>
+    <div class="kpi r"><b>3 meses</b><span>no limite: mai, jun, set</span></div>
+  </div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>O ano mês a mês</h2>
+  <p class="sub">Meta de cada mês dividida em hotel e creche, comparada com o faturado em 2026 e com a linha do custo fixo. Embaixo, férias escolares e feriados prolongados.</p>
+  <div class="fig" id="chart" role="img" aria-label="Metas mensais de 2027 em barras empilhadas de hotel e creche, com a linha de custo fixo de 10 mil reais e o realizado de 2026"></div>
+  <div class="legend"><span><i style="background:var(--red)"></i>Hotel</span><span><i style="background:var(--grey)"></i>Creche</span><span><i style="background:var(--ink);height:2px;vertical-align:4px"></i>2026 realizado</span><span><i style="border-top:2px dashed var(--ink);height:0;vertical-align:4px"></i>Custo fixo R$ 10 mil</span><span><i style="background:var(--good);height:2px;vertical-align:4px"></i>Meta mínima R$ 11 mil</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>Férias escolares (aprox.)</span><span><i style="background:var(--red);border-radius:50%;width:8px;height:8px"></i>Feriado prolongado</span></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Cronograma de faturamento</h2>
+  <p class="sub">Faturas pelo mês de vencimento, como na Projeção financeira do TecPet. Em vermelho, os meses que ficam na meta mínima de R$ 11 mil (custo fixo de R$ 10 mil mais R$ 1 mil de folga).</p>
+  <div class="scroll"><table class="stack" id="tab">
+    <thead><tr><th>Mês</th><th class="n">Hotel</th><th class="n">Creche</th><th class="n">Meta</th><th class="n">Acumulado</th><th class="n">% ano</th><th class="n">2026</th><th>Datas que ajudam</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Calendário de oportunidades 2027</h2>
+  <p class="sub">Feriados nacionais e de São Paulo, pontes, férias escolares e datas pet. Feriado prolongado em vermelho, com o número de noites que dá para vender.</p>
+  <div class="cal" id="cal"></div>
+  <p class="note">Férias escolares são aproximadas. Confirme no calendário da rede estadual de SP e das escolas particulares da região quando sair.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Campanhas para bater e passar a meta</h2>
+  <p class="sub">Cada campanha com o mês de lançamento e o potencial estimado. As estimativas usam os preços de tabela e são conservadoras.</p>
+  <div class="groups" role="group" aria-label="Filtrar campanhas">
+    <button type="button" data-g="todas" aria-pressed="true">Todas</button>
+    <button type="button" data-g="pico" aria-pressed="false">Encher os picos</button>
+    <button type="button" data-g="fraco" aria-pressed="false">Salvar meses fracos</button>
+    <button type="button" data-g="creche" aria-pressed="false">Creche</button>
+    <button type="button" data-g="datas" aria-pressed="false">Datas pet</button>
+  </div>
+  <div class="camps" id="camps"></div>
+  <div class="sum" id="sum"></div>
+  <p class="note">Preços de referência do TecPet: diária de hotel R$ 150, pacotes de hotel a R$ 120 por diária, creche avulsa R$ 100, pacotes de creche 1x R$ 299, 2x R$ 499, 3x R$ 699, 4x R$ 899, 5x R$ 999.</p>
+</div></section>
+
+<script>
+{
+const M=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const MF=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const hotel=[16250,10400,6900,10050,5500,5500,21350,6400,5500,8350,10400,27400];
+const creche=[5500,5500,5500,5500,5500,5500,6500,5500,5500,5500,5500,4500];
+const real=[17620,11297,7475,10892.5,5235,8619.7,28540.5,10550,9495,12243,18813.75,null];
+const FIXO=10000,MIN=11000;
+const ferias=[[0,0,1.1],[6,0.4,1],[11,0.45,1]]; // [mês, início (fração), fim]
+const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+const meta=hotel.map((h,i)=>h+creche[i]);
+
+// eventos: [mês, dia, título, nota, tipo f=feriado prolongado v=férias d=data pet/comemorativa, noites]
+const ev=[
+[0,1,'Confraternização (sex)','Fim do Réveillon: 31/12 a 03/01','f',3],
+[0,4,'Férias escolares','Janeiro inteiro, até o início de fevereiro','v'],
+[0,25,'Aniversário de SP (seg)','Feriadão 23 a 25/01','f',3],
+[1,6,'Carnaval','Sáb 06 a qua 10/02 (cinzas)','f',5],
+[2,26,'Sexta-feira Santa','Páscoa dom 28/03, feriadão 26 a 28/03','f',3],
+[3,21,'Tiradentes (qua)','Meio de semana; ponte para quem emendar','f',1],
+[4,9,'Dia das Mães','Domingo, foto e banho na creche','d'],
+[4,27,'Corpus Christi (qui)','Ponte na sexta: 27 a 30/05','f',4],
+[5,12,'Dia dos Namorados (sáb)','Casais viajam no fim de semana','d'],
+[5,20,'Festa junina','Arraiá pet na creche','d'],
+[6,1,'Férias escolares','Segunda quinzena de julho','v'],
+[6,9,'Revolução Constitucionalista (sex)','Feriado de SP: 09 a 11/07','f',3],
+[6,31,'Dia do Vira-lata','Sábado, ação nas redes','d'],
+[7,8,'Dia dos Pais e Dia do Gato','Domingo; Diária Gato em destaque','d'],
+[7,26,'Dia do Cachorro (qui)','Sorteio de diária entre clientes','d'],
+[8,7,'Independência (ter)','Ponte na segunda: 04 a 07/09','f',4],
+[9,4,'Dia dos Animais (seg)','São Francisco; fotos e brinde','d'],
+[9,12,'N. Sra. Aparecida e Dia das Crianças (ter)','Ponte na segunda: 09 a 12/10','f',4],
+[9,31,'Halloween','Fantasia na creche, fotos para os tutores','d'],
+[10,2,'Finados (ter)','Ponte na segunda: 30/10 a 02/11','f',4],
+[10,15,'Proclamação da República (seg)','Feriadão 13 a 15/11','f',3],
+[10,20,'Consciência Negra (sáb)','Cai no sábado','d'],
+[10,26,'Black Friday (sex)','Venda antecipada de dezembro e pacotes','d'],
+[11,15,'Férias escolares','A partir da metade de dezembro','v'],
+[11,25,'Natal (sáb)','Estadias de 20 a 27/12','f',7],
+[11,31,'Réveillon (sex)','Estadias de 30/12 a 02/01/2028','f',4]
+];
+
+// gráfico
+const s=document.getElementById('chart');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,narrow=W<560;
+  const L=narrow?38:52,R=8,T=26,B=78,ch=H-T-B,cw=W-L-R,step=cw/12,bw=Math.min(step*0.58,46);
+  const max=36000,y=v=>T+ch-v/max*ch;
+  let g='';
+  [0,10000,20000,30000].forEach(t=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${t?(t/1000)+(narrow?'k':' mil'):'0'}</text>`});
+  ferias.forEach(([m,a,b])=>{const x0=L+(m+a)*step,x1=L+Math.min(12,m+b)*step;g+=`<rect x="${x0}" y="${T+ch+30}" width="${x1-x0}" height="12" fill="var(--soft)" stroke="var(--line)"/>`});
+  g+=`<text x="${L}" y="${T+ch+70}" style="fill:var(--mute)">${narrow?'':'férias e feriados prolongados'}</text>`;
+  meta.forEach((v,i)=>{
+    const cx=L+step*(i+.5),x=cx-bw/2;
+    const yc=y(creche[i]),yh=y(v);
+    g+=`<rect x="${x}" y="${yc}" width="${bw}" height="${T+ch-yc}" fill="var(--grey)"/>`;
+    g+=`<rect x="${x}" y="${yh}" width="${bw}" height="${yc-yh}" fill="var(--red)"/>`;
+    if(real[i]!=null)g+=`<line x1="${x-4}" x2="${x+bw+4}" y1="${y(real[i])}" y2="${y(real[i])}" stroke="var(--ink)" stroke-width="2"/>`;
+    if(!narrow||i%2===0||v>25000)g+=`<text x="${cx}" y="${yh-7}" text-anchor="middle" style="font-weight:600">${narrow?Math.round(v/1000)+'k':(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})}</text>`;
+    g+=`<text x="${cx}" y="${T+ch+20}" text-anchor="middle">${narrow?M[i][0]:M[i]}</text>`;
+    ev.filter(e=>e[0]===i&&e[4]==='f').forEach((e,k)=>{g+=`<circle cx="${cx-((ev.filter(z=>z[0]===i&&z[4]==='f').length-1)*5)+k*10}" cy="${T+ch+54}" r="4" fill="var(--red)"/>`});
+  });
+  g+=`<line x1="${L}" x2="${W-R}" y1="${y(FIXO)}" y2="${y(FIXO)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
+  g+=`<text x="${W-R}" y="${y(FIXO)+16}" text-anchor="end" style="font-weight:600">custo fixo R$ 10 mil</text>`;
+  g+=`<line x1="${L}" x2="${W-R}" y1="${y(MIN)}" y2="${y(MIN)}" stroke="var(--good)" stroke-width="2"/>`;
+  g+=`<text x="${W-R}" y="${y(MIN)-7}" text-anchor="end" style="font-weight:600;fill:var(--good)">meta mínima R$ 11 mil</text>`;
+  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+// tabela
+let acc=0;
+document.querySelector('#tab tbody').innerHTML=meta.map((v,i)=>{
+  acc+=v;
+  const tags=ev.filter(e=>e[0]===i).map(e=>`<span class="tag ${e[4]}">${e[1].toString().padStart(2,'0')} ${e[2].replace(/ \(.*\)/,'')}</span>`).join('');
+  return `<tr class="${v<=MIN?'low':''}"><td class="m" data-l="Mês">${MF[i]}</td><td class="n" data-l="Hotel">${brl(hotel[i])}</td><td class="n" data-l="Creche">${brl(creche[i])}</td><td class="n meta" data-l="Meta"><b>${brl(v)}</b></td><td class="n" data-l="Acumulado">${brl(acc)}</td><td class="n" data-l="% do ano">${(v/2000).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</td><td class="n" data-l="2026">${real[i]==null?'em curso':brl(real[i])}</td><td data-l="Datas">${tags||'—'}</td></tr>`;
+}).join('')+`<tr><td class="m" data-l="Total">Total</td><td class="n" data-l="Hotel">${brl(134000)}</td><td class="n" data-l="Creche">${brl(66000)}</td><td class="n" data-l="Meta"><b>${brl(200000)}</b></td><td class="n" data-l=""></td><td class="n" data-l="">100%</td><td class="n" data-l="2026">R$ 160 a 172 mil</td><td data-l=""></td></tr>`;
+
+// calendário
+document.getElementById('cal').innerHTML=MF.map((m,i)=>{
+  const es=ev.filter(e=>e[0]===i);
+  return `<div class="mon"><h3>${m}<small>meta ${brl(meta[i])}</small></h3>${es.map(e=>`<div class="ev ${e[4]==='f'?'f':''}"><b>${e[4]==='v'?'férias':e[1].toString().padStart(2,'0')+'/'+String(i+1).padStart(2,'0')}</b><span>${e[2]}${e[5]?` · ${e[5]} ${e[5]>1?'noites':'noite'}`:''}<em>${e[3]}</em></span></div>`).join('')}</div>`;
+}).join('');
+
+// campanhas: [grupo, quando, título, texto, potencial em R$, conta]
+const camps=[
+['pico','Out','Pré-venda de Natal e Réveillon','Abrir reservas de 20/12 a 02/01 já em outubro, com sinal de 50% para garantir a vaga e mínimo de 4 noites nas datas de pico. Em 2025, metade das reservas de dezembro só entrou depois do dia 20.',9000,'10 estadias extras × 6 noites × R$ 150'],
+['pico','Mai','Pacote férias de julho','Pacotes de 7 a 15 diárias a R$ 120 por noite, vendidos a partir de maio para as férias de julho, o mês de hotel mais forte de 2026 (R$ 24 mil).',4800,'5 pacotes de 8 diárias × R$ 960'],
+['pico','Nov','Hóspede de janeiro','Para quem viaja nas férias de janeiro, pacote longo com banho na saída (Meia Diária Banho & tosa). Lançar junto com a Black Friday.',3600,'4 pacotes de 6 diárias + banho'],
+['fraco','Abr','Feriadão de Corpus Christi','Ponte de 27 a 30/05: pacote fechado de 4 noites com preço de pacote. Divulgar 30 dias antes para clientes que já usaram o hotel.',4800,'8 pets × 4 noites × R$ 150'],
+['fraco','Mai','Namorados viajam, o pet fica','Fim de semana de 12/06: duas noites com mimo (foto e laço) para os casais que viajam. Junho foi o pior mês do hotel em 2026.',1800,'6 pets × 2 noites × R$ 150'],
+['fraco','Ago','Pontes de setembro e outubro','Pacote de 4 noites para 04 a 07/09 e 09 a 12/10. Setembro de 2026 fez só R$ 4.955 de hotel.',3600,'6 pets × 4 noites × R$ 150'],
+['fraco','Todo mês','Chamar de volta','Usar a lista "Para chamar de volta" do painel (clientes sem vir há mais de 60 dias) com uma diária de retorno com desconto, sempre um mês antes dos meses fracos.',3150,'70 clientes × 10% voltam × 3 noites × R$ 150'],
+['creche','Jan','Renovação sem buraco','Lembrar o tutor 7 dias antes do fim do pacote (o painel mostra quem está acabando) e oferecer renovação automática. Cada pacote que não renova custa de R$ 300 a R$ 1.000 no mês.',6000,'evitar 1 pacote 5x perdido a cada 2 meses'],
+['creche','Mar','Oferecer o pacote 4x','O pacote 4x Semana (R$ 899) está cadastrado mas nunca foi vendido. É o degrau natural para quem está no 3x e já vem 4 dias.',10800,'2 clientes × R$ 899 × 6 meses'],
+['creche','Fev','Indique um amigo','Uma diária de creche grátis para quem indicar e para o indicado. Em 2026 entraram só 7 clientes novos em novembro.',6000,'5 novos clientes no 2x por 3 meses'],
+['creche','Jun','Creche + hotel','Desconto no hotel para quem tem pacote de creche: o pet já conhece a equipe. Clientes de creche viajam nas férias e feriados.',3000,'10 clientes × 2 noites × R$ 150'],
+['datas','Jul','Datas pet nas redes','Vira-lata (31/07), Gato (08/08), Cachorro (26/08), Animais (04/10): fotos dos pets da creche e sorteio de uma diária entre os clientes.',null,'reforça marca e indicações'],
+['datas','Out','Festas na creche','Arraiá em junho, Halloween em outubro e Natal em dezembro, com fotos para os tutores. Bom motivo para trazer quem anda sumido.',null,'retenção e novos clientes'],
+['datas','Nov','Black Friday','Venda antecipada de diárias de dezembro e janeiro e de pacotes de creche de 3 meses com desconto. O dinheiro entra antes do pico.',5000,'10 vendas antecipadas de R$ 500']
+];
+const cBox=document.getElementById('camps'),sBox=document.getElementById('sum');
+const render=g=>{
+  const list=camps.filter(c=>g==='todas'||c[0]===g);
+  cBox.innerHTML=list.map(c=>`<div class="camp"><div class="when">${c[1]}</div><div><h3>${c[2]}</h3><p>${c[3]}</p><div class="pot">${c[4]?`Potencial: <b>+${brl(c[4])}</b> · `:''}${c[5]}</div></div></div>`).join('');
+  const tot=list.reduce((a,c)=>a+(c[4]||0),0);
+  sBox.innerHTML=`<div><b>+${brl(tot)}</b><span>potencial somado ${g==='todas'?'de todas as campanhas':'deste grupo'}</span></div><div><b>${brl(200000+(g==='todas'?tot:0))}</b><span>${g==='todas'?'se todas derem certo (meta + potencial)':'meta do ano'}</span></div><div><b>${list.length}</b><span>campanhas</span></div>`;
+};
+document.querySelectorAll('.groups button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.groups button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));render(b.dataset.g)}));
+render('todas');
+}
+</script>
