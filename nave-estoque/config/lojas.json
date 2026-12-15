@@ -1,0 +1,16 @@
+[
+  {"shopId": 1885, "nome": "Nave Tatuapé"},
+  {"shopId": 2086, "nome": "Nave São José dos Campos 01 - Vila Ema"},
+  {"shopId": 3094, "nome": "Nave São José 02 - Adhemar de Barros"},
+  {"shopId": 3096, "nome": "Nave Jacareí"},
+  {"shopId": 3098, "nome": "Nave Master (modelo — excluir das análises)", "master": true},
+  {"shopId": 3113, "nome": "Nave Vila Prudente"},
+  {"shopId": 3114, "nome": "Nave Planalto Paulista"},
+  {"shopId": 3115, "nome": "Nave Casa Verde"},
+  {"shopId": 3116, "nome": "Nave Tucuruvi"},
+  {"shopId": 3117, "nome": "Nave Lapa"},
+  {"shopId": 3118, "nome": "Nave Vila Matilde"},
+  {"shopId": 3186, "nome": "Nave São Vicente"},
+  {"shopId": 3299, "nome": "Nave Jacareí 02"},
+  {"shopId": 3626, "nome": "Nave Jabaquara"}
+]

@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node scripts/tecpet.mjs *)",
+      "Bash(node exemplos/*)",
+      "Bash(node --version)",
+      "Read(./data/**)",
+      "Read(./config/**)",
+      "Bash(bash instalar.sh)",
+      "Bash(node scripts/sync-api.mjs *)"
+    ],
+    "deny": [
+      "Read(./.env)"
+    ]
+  }
+}

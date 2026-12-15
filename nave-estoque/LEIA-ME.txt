@@ -1,0 +1,27 @@
+ANALISTA DE ESTOQUE E HOTEL - REDE NAVE
+=======================================
+
+Comece por aqui:  abra o arquivo  INSTALAR.md
+
+Resumo em 4 passos:
+  1) Instale o Claude Code (claude.com/claude-code) e o Node.js LTS (nodejs.org).
+     No Windows, instale tambem o Git Bash (git-scm.com).
+  2) Coloque esta pasta em Documentos
+  3) No terminal (Mac) ou no Git Bash (Windows), dentro da pasta:   bash instalar.sh
+  4) Abra a pasta no Claude Code e digite:   /primeiro-uso
+
+Nao quer instalar nada a mao?  Faca so o passo 1 do Claude Code, abra a pasta nele
+e digite:  /preparar-ambiente   -- ele descobre o que falta e conduz a instalacao.
+
+O que este pacote faz:
+  - servicos executados nas 13 unidades (a base que hoje se puxa a mao)
+  - consumo estimado de insumo e custo, pela sua ficha de consumo
+  - ocupacao do hotel e da creche por dia (pets, entradas, saidas) - sem valores
+
+Este pacote NAO mostra faturamento, precos nem nada financeiro (a chave nao permite).
+
+ATENCAO: esta pasta contem a chave de acesso (.env).
+Nao compartilhe por e-mail/WhatsApp e nao suba para nuvem publica.
+
+SUBSTITUI a versao anterior (10/11): apague a pasta antiga nave-estoque inteira,
+inclusive a pasta config/ e o arquivo .env dela.

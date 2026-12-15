@@ -1,0 +1,42 @@
+{
+  "_comentario": "FICHA DE CONSUMO — quanto de insumo sai a cada atendimento. ESTES NÚMEROS SÃO EXEMPLO: troque pelos seus. Casamento com o serviço executado, nesta ordem: 'servico' (nome exato), 'contem' (pedaço do nome) ou 'categoria'. Comece pelos 10 itens que mais pesam no custo.",
+  "_como_editar": "Cada regra tem insumos[] com: insumo (nome como você chama), unidade (ml, g, un), por_atendimento (quanto sai por serviço executado) e custo_unitario (R$ por ml/g/un, opcional — se preencher, o relatório traz o custo estimado).",
+  "regras": [
+    {
+      "servico": "Banho",
+      "insumos": [
+        { "insumo": "Shampoo neutro", "unidade": "ml", "por_atendimento": 30, "custo_unitario": 0.035 },
+        { "insumo": "Condicionador", "unidade": "ml", "por_atendimento": 20, "custo_unitario": 0.04 },
+        { "insumo": "Perfume", "unidade": "ml", "por_atendimento": 3, "custo_unitario": 0.12 },
+        { "insumo": "Algodão", "unidade": "g", "por_atendimento": 5, "custo_unitario": 0.02 }
+      ]
+    },
+    {
+      "contem": "Hidrata",
+      "insumos": [
+        { "insumo": "Máscara de hidratação", "unidade": "ml", "por_atendimento": 40, "custo_unitario": 0.09 }
+      ]
+    },
+    {
+      "contem": "Escovação de Dentes",
+      "insumos": [
+        { "insumo": "Pasta dental pet", "unidade": "g", "por_atendimento": 4, "custo_unitario": 0.15 },
+        { "insumo": "Dedeira/escova", "unidade": "un", "por_atendimento": 1, "custo_unitario": 0.9 }
+      ]
+    },
+    {
+      "contem": "Tosa",
+      "insumos": [
+        { "insumo": "Óleo de lâmina", "unidade": "ml", "por_atendimento": 2, "custo_unitario": 0.2 },
+        { "insumo": "Lâmina (desgaste)", "unidade": "un", "por_atendimento": 0.01, "custo_unitario": 120 }
+      ]
+    },
+    {
+      "categoria": "Procedimentos e Medicações",
+      "insumos": [
+        { "insumo": "Luva de procedimento", "unidade": "un", "por_atendimento": 2, "custo_unitario": 0.35 },
+        { "insumo": "Seringa descartável", "unidade": "un", "por_atendimento": 1, "custo_unitario": 0.6 }
+      ]
+    }
+  ]
+}
