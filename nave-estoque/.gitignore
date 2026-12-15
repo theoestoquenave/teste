@@ -2,3 +2,5 @@
 data/
 relatorios/*.html
 .node-path
+relatorios/*.json
+relatorios/*.csv
