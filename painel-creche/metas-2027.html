@@ -1,5 +1,5 @@
 <title>Metas e campanhas 2027</title>
-<meta name="claude:search" content="Plano de faturamento de 2027 da creche e do hotel pet do Tatuapé, com meta anual de R$ 200 mil dividida por mês entre hotel e creche (creche mais forte em julho e mais fraca em dezembro) e uma meta mínima mensal de R$ 11 mil acima do custo fixo. Mostra um gráfico de barras do ano, um calendário de feriados, férias e datas comemorativas de 2027 e ideias de campanhas para bater ou superar a meta. Parece um quadro de metas ou plano comercial anual.">
+<meta name="claude:search" content="Plano de faturamento de 2027 da creche e do hotel pet do Tatuapé, com meta anual de R$ 200 mil dividida por mês entre hotel e creche (creche mais forte em julho e mais fraca em dezembro) e uma meta mínima mensal de R$ 11 mil acima do custo fixo, o histórico de faturamento de 2023 a 2026 com o que ele ensina para a meta, e um comparativo de faturamento, custo de pessoal do hotel e sobra entre 2026 realizado e 2027 planejado. Mostra gráficos do histórico e das metas, um calendário de feriados, férias e datas comemorativas de 2027 e ideias de campanhas para bater ou superar a meta. Parece um quadro de metas ou plano comercial anual.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,12 +67,18 @@ td.m{font-weight:600;white-space:nowrap}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 @media(max-width:900px){.head{grid-template-columns:1fr}.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.cal,.camps{grid-template-columns:1fr}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}.stack td.n{text-align:right}}
+.hist-pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;border-top:2px solid var(--ink);margin-top:28px}
+.hist-pts div{padding:14px 0;border-bottom:1px solid var(--line)}
+.hist-pts p{margin:4px 0 0}
+.hist-pts .to{color:var(--red);font-weight:600}
+.sp{margin-top:28px}
+@media(max-width:640px){.hist-pts{grid-template-columns:1fr}}
 </style>
 
 <header class="band top"><div class="wrap head">
   <div>
     <h1>Metas 2027: R$ 200 mil com nenhum mês abaixo de R$ 11 mil</h1>
-    <p class="lede">Hotel faz R$ 134 mil seguindo a curva de 2026, e a creche R$ 66 mil: R$ 5.500 por mês, com R$ 6.500 em julho e R$ 4.500 em dezembro. Janeiro, julho e dezembro somam 41% da meta. Maio, junho e setembro ficam na meta mínima de R$ 11 mil, só R$ 1 mil acima do custo fixo, e precisam de campanha.</p>
+    <p class="lede">O segmento fazia de R$ 225 mil a R$ 243 mil por ano até 2025 e caiu para cerca de R$ 162 mil em 2026. Hotel faz R$ 134 mil seguindo a curva de 2026, e a creche R$ 66 mil: R$ 5.500 por mês, com R$ 6.500 em julho e R$ 4.500 em dezembro. Janeiro, julho e dezembro somam 41% da meta. Maio, junho e setembro ficam na meta mínima de R$ 11 mil, só R$ 1 mil acima do custo fixo, e precisam de campanha.</p>
   </div>
   <div class="kpis">
     <div class="kpi r"><b>R$ 200 mil</b><span>meta do ano</span></div>
@@ -83,6 +89,40 @@ td.m{font-weight:600;white-space:nowrap}
     <div class="kpi r"><b>3 meses</b><span>no limite: mai, jun, set</span></div>
   </div>
 </div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>De onde viemos: 2023 a 2026</h2>
+  <p class="sub">Hotel e day care faturavam de R$ 225 mil a R$ 243 mil por ano até 2025. Em 2026 foram R$ 161.736 até 20/12, 36% abaixo de 2025 de janeiro a outubro. A meta de R$ 200 mil fica abaixo do que o segmento já fazia, então é uma volta ao patamar, não um recorde.</p>
+  <div class="fig" id="hist" role="img" aria-label="Faturamento de hotel e day care por mês, uma linha por ano de 2023 a 2026; 2026 é a linha mais baixa na maior parte do ano e dezembro é o mês mais alto em todos os anos"></div>
+  <div class="legend" id="hist-leg"></div>
+  <div class="scroll sp"><table class="stack">
+    <thead><tr><th>Ano</th><th class="n">Jan a out</th><th class="n">Ano inteiro</th><th class="n">Dezembro</th><th>Fonte</th></tr></thead>
+    <tbody>
+      <tr><td class="m" data-l="Ano">2023</td><td class="n" data-l="Jan a out">R$ 170.347</td><td class="n" data-l="Ano">R$ 226.505</td><td class="n" data-l="Dezembro">R$ 37.900</td><td data-l="Fonte">Painel de vendas (Animaniacs)</td></tr>
+      <tr><td class="m" data-l="Ano">2024</td><td class="n" data-l="Jan a out">R$ 188.091</td><td class="n" data-l="Ano">R$ 243.431</td><td class="n" data-l="Dezembro">R$ 39.639</td><td data-l="Fonte">Painel de vendas (Animaniacs)</td></tr>
+      <tr><td class="m" data-l="Ano">2025</td><td class="n" data-l="Jan a out">R$ 202.016</td><td class="n" data-l="Ano">R$ 225.140</td><td class="n" data-l="Dezembro">R$ 22.464</td><td data-l="Fonte">Painel de vendas até nov + TecPet em dez</td></tr>
+      <tr><td class="m" data-l="Ano">2026</td><td class="n" data-l="Jan a out">R$ 128.672</td><td class="n" data-l="Ano">R$ 161.736 até 20/12</td><td class="n" data-l="Dezembro">R$ 13.747 até 20/12</td><td data-l="Fonte">TecPet</td></tr>
+      <tr><td class="m" data-l="Ano">2027</td><td class="n" data-l="Jan a out">R$ 152.200</td><td class="n meta" data-l="Ano"><b>R$ 200.000 (meta)</b></td><td class="n" data-l="Dezembro">R$ 31.900</td><td data-l="Fonte">Cronograma abaixo</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sp">2026 mês a mês no TecPet</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Mês</th><th class="n">Hotel</th><th class="n">Day care</th><th class="n">Total</th><th class="n">Diárias hotel</th><th class="n">Diárias day care</th><th class="n">Pets no mês</th></tr></thead>
+    <tbody id="hist-tab"></tbody>
+  </table></div>
+  <p class="note">Faturamento pago por mês. Dezembro/26 vai até 20/12.</p>
+
+  <div class="hist-pts">
+    <div><h3>Dezembro sempre foi o maior mês</h3><p>R$ 37.900 em 2023 e R$ 39.639 em 2024. Para o fim de 2026 já há 175 diárias reservadas de 21/12 a 08/01, contra 71 na mesma data do ano anterior. <span class="to">Para 2027: a meta de dezembro (R$ 31.900) é realista se a pré-venda começar em outubro.</span></p></div>
+    <div><h3>O hotel vive de férias</h3><p>Janeiro e julho somaram R$ 49.479, 31% de 2026. O hotel caiu de 212 diárias em janeiro para 33 em maio e voltou a 181 em julho. <span class="to">Para 2027: março a junho e setembro precisam de campanha de feriado.</span></p></div>
+    <div><h3>Day care cresceu sem depender de férias</h3><p>Saiu de 2 visitas em maio para 101 em novembro. Rende cerca de R$ 57 por visita, porque a maioria vem de pacote. <span class="to">Para 2027: a meta de R$ 5.500 por mês pede uns 8 a 10 pacotes ativos ao mesmo tempo.</span></p></div>
+    <div><h3>Base estreita</h3><p>Cinco pets respondem por 48% das diárias de hotel e day care desde agosto. Perder um deles aparece no resultado do mês. <span class="to">Para 2027: indicação e renovação antes de buscar descontos.</span></p></div>
+    <div><h3>Hóspedes que não voltaram</h3><p>Dos 55 pets hospedados em dez/25 e jan/26, 30 não usaram mais hotel nem day care a partir de março, e 10 deles seguem vindo para banho ou clínica. <span class="to">Para 2027: são o primeiro público da campanha "Chamar de volta".</span></p></div>
+    <div><h3>Banho e tosa junto com a estadia</h3><p>De junho a novembro, de 57% a 95% dos hóspedes fizeram banho ou tosa durante a estadia ou no dia seguinte. Esse valor não entra na meta de hotel e creche. <span class="to">Para 2027: oferecer o banho de saída já na reserva.</span></p></div>
+  </div>
+  <p class="note">Fontes: 2023 a nov/25, painel de vendas da rede com filtro Animaniacs (só Tatuapé), pela data da venda. Dez/25 em diante, TecPet da Nave Tatuapé, pelo pagamento. Nov/25 ficou quase zerado (R$ 240) na troca de sistema, por isso a comparação usa janeiro a outubro. As duas fontes medem de jeitos diferentes, então a comparação entre anos é indicativa. Relatório completo: <a href="https://claude.ai/artifact/4PYWim4vE1bsvMoaBHZCBC" target="_blank" rel="noopener">Hotel e Day Care: desempenho 2023–2026</a>.</p>
+</div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>O ano mês a mês</h2>
@@ -98,6 +138,21 @@ td.m{font-weight:600;white-space:nowrap}
     <thead><tr><th>Mês</th><th class="n">Hotel</th><th class="n">Creche</th><th class="n">Meta</th><th class="n">Acumulado</th><th class="n">% ano</th><th class="n">2026</th><th>Datas que ajudam</th></tr></thead>
     <tbody></tbody>
   </table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Faturamento e custo: 2026 realizado e 2027 planejado</h2>
+  <p class="sub">Faturamento do setor (hotel e creche) e custo de pessoal do hotel em cada ano. Em 2027 o faturamento cresce 25% e o pessoal também, então a margem fica nos mesmos 37%. Insumos, contas, férias e encargos não entram em nenhum dos dois anos.</p>
+  <div class="scroll"><table class="stack" id="ctab">
+    <thead><tr><th></th><th class="n">2026 realizado</th><th class="n">2027 planejado</th><th class="n">Diferença</th></tr></thead>
+    <tbody>
+      <tr><td class="m" data-l="">Faturamento do setor</td><td class="n" data-l="2026 realizado">R$ 160.302</td><td class="n" data-l="2027 planejado">R$ 200.000</td><td class="n" data-l="Diferença">+R$ 39.698 (+25%)</td></tr>
+      <tr><td class="m" data-l="">Pessoal do hotel</td><td class="n" data-l="2026 realizado">R$ 101.318</td><td class="n" data-l="2027 planejado">R$ 126.250</td><td class="n" data-l="Diferença">+R$ 24.932 (+25%)</td></tr>
+      <tr><td class="m" data-l="">Sobra</td><td class="n" data-l="2026 realizado"><b>R$ 58.984</b></td><td class="n" data-l="2027 planejado"><b>R$ 73.750</b></td><td class="n" data-l="Diferença"><b>+R$ 14.766 (+25%)</b></td></tr>
+      <tr><td class="m" data-l="">Margem</td><td class="n" data-l="2026 realizado">37%</td><td class="n" data-l="2027 planejado">37%</td><td class="n" data-l="Diferença">igual</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">2026: faturas válidas de hotel e creche no TecPet pelo mês de vencimento, lidas em 14/12/2026, com dezembro ainda em aberto. Pessoal de 2026 soma a equipe fixa, calculada com o mesmo valor de 2027 e 13º, e os plantões de freelancer pagos até 09/12. 2027: meta do setor e planilha Custo do hotel Tatuapé 2027, com plantão pago em todas as noites e domingos do ano, mesmo sem hóspede.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -191,6 +246,35 @@ const draw=()=>{
   s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;
 };
 const ro=new ResizeObserver(draw);ro.observe(s);
+// histórico 2023-2026
+const H={
+'2023':[16900,20899,15879,15619,14220,22924,17625,16638,14703,14940,18258,37900],
+'2024':[24560,18800,18549,6720,16240,24319,29919,9869,17169,21946,15701,39639],
+'2025':[40039,24519,12600,20639,13350,17020,29260,19046,11750,13793,240,22884],
+'2026':[24618,10937,7685,10683,6435,10640,24861,11056,10769,10988,19319,13747]};
+const HA=Object.keys(H),hop=a=>a==='2026'?1:0.25+0.2*HA.indexOf(a);
+document.getElementById('hist-leg').innerHTML=HA.map(a=>`<span><i style="background:${a==='2026'?'var(--red)':'var(--ink)'};opacity:${hop(a)};height:${a==='2026'?3:2}px;vertical-align:4px"></i>${a}</span>`).join('')+'<span><i style="background:var(--grey);height:2px;vertical-align:4px"></i>Meta 2027</span><span>nov/25 quase zerado: troca de sistema · dez/26 até 20/12</span>';
+const hs=document.getElementById('hist');
+const hdraw=()=>{
+  const W=hs.clientWidth,Hh=hs.clientHeight,narrow=W<560;
+  const L=narrow?38:52,R=12,T=16,B=30,ch=Hh-T-B,cw=W-L-R,max=45000;
+  const x=i=>L+i*cw/11,y=v=>T+ch-v/max*ch;
+  let g='';
+  [0,10000,20000,30000,40000].forEach(t=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${t?(t/1000)+(narrow?'k':' mil'):'0'}</text>`});
+  M.forEach((m,i)=>{g+=`<text x="${x(i)}" y="${T+ch+20}" text-anchor="middle">${narrow?m[0]:m}</text>`});
+  g+=`<path d="${meta.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ')}" fill="none" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  HA.forEach(a=>{
+    const c=a==='2026'?'var(--red)':'var(--ink)',w=a==='2026'?3:2;
+    g+=`<path d="${H[a].map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ')}" fill="none" stroke="${c}" stroke-opacity="${hop(a)}" stroke-width="${w}"/>`;
+    H[a].forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${a==='2026'?4:3}" fill="${a==='2026'&&i===11?'var(--bg)':c}" fill-opacity="${a==='2026'?1:hop(a)}" stroke="${c}" stroke-width="${a==='2026'&&i===11?2:0}"><title>${M[i]}/${a}: ${brl(v)}</title></circle>`});
+    const v=H[a][11];g+=`<text x="${x(11)-8}" y="${y(v)+(a==='2024'?-8:a==='2023'?16:a==='2026'?18:-8)}" text-anchor="end" style="font-weight:${a==='2026'?600:400};fill:${a==='2026'?'var(--red)':'var(--mute)'}">${a}</text>`;
+  });
+  hs.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" aria-hidden="true">${g}</svg>`;
+};
+new ResizeObserver(hdraw).observe(hs);
+const T26=[['dez/25',22464,0,192,0,37],['jan/26',24618,0,212,0,44],['fev/26',10817,120,75,4,21],['mar/26',7585,100,49,2,18],['abr/26',10633,50,64,1,19],['mai/26',6235,200,33,2,11],['jun/26',6815,3825,35,60,24],['jul/26',20713,4148,181,70,26],['ago/26',8715,2341,47,70,21],['set/26',4955,5814,34,71,18],['out/26',7790,3198,61,78,23],['nov/26',11810,7509,79,101,29],['dez/26',10025,3722,23,85,19]];
+document.getElementById('hist-tab').innerHTML=T26.map(r=>`<tr><td class="m" data-l="Mês">${r[0]}</td><td class="n" data-l="Hotel">${brl(r[1])}</td><td class="n" data-l="Day care">${brl(r[2])}</td><td class="n" data-l="Total"><b>${brl(r[1]+r[2])}</b></td><td class="n" data-l="Diárias hotel">${r[3]}</td><td class="n" data-l="Diárias day care">${r[4]}</td><td class="n" data-l="Pets no mês">${r[5]}</td></tr>`).join('');
+
 
 // tabela
 let acc=0;
