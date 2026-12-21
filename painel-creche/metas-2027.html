@@ -82,8 +82,18 @@ td.m{font-weight:600;white-space:nowrap}
 .qd-card h3{margin:4px 0 0;font-size:20px;font-weight:600}
 .qd-card p{margin:0;color:var(--mute);font-size:15px;line-height:1.5}
 .qd-pill{align-self:flex-start;margin-top:auto;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--qd);background:color-mix(in srgb,var(--qd) 13%,transparent);font-variant-numeric:tabular-nums}
-html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.qd-card{transition:none}}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--soft);min-height:40px}
+.back:hover{border-color:var(--red);color:var(--red)}
+.back:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.vtitle{--qd:var(--red);display:flex;gap:14px;align-items:center;margin-top:18px;padding-bottom:14px;border-bottom:3px solid var(--qd)}
+.vtitle.qd-rosa{--qd:var(--grey)}
+.vtitle h2{margin:0;outline:none}
+.vtitle p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.vtitle p a{color:var(--qd);font-weight:600}
+.view:not([hidden]){animation:vin .25s ease-out}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view:not([hidden]){animation:none}}
 </style>
 
 <header class="band top"><div class="wrap head">
@@ -101,17 +111,17 @@ html{scroll-behavior:smooth}
   </div>
 </div></header>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<section class="band" id="menu" style="padding-top:0"><div class="wrap">
   <h2>Explore os quadros</h2>
-  <p class="sub" style="margin:0">Escolha um tema abaixo para abrir a análise completa. O comparativo abre o relatório numa nova aba.</p>
+  <p class="sub" style="margin:0">Escolha um tema abaixo para abrir a análise completa.</p>
   <div class="qd-grid">
-    <a class="qd-card" href="https://claude.ai/artifact/4PYWim4vE1bsvMoaBHZCBC" target="_blank" rel="noopener">
+    <a class="qd-card" href="#ver-comparativo" data-view="comparativo">
       <span class="qd-ico" aria-hidden="true">📊</span>
       <h3>Comparativo 2023–2026</h3>
       <p>Faturamento de hotel e day care ano a ano e mês a mês, de 2023 a 2026, e o que o histórico ensina para a meta.</p>
       <span class="qd-pill">2026: −36% vs 2025 (jan a out)</span>
     </a>
-    <a class="qd-card qd-rosa" href="#metas">
+    <a class="qd-card qd-rosa" href="#ver-metas" data-view="metas">
       <span class="qd-ico" aria-hidden="true">🎯</span>
       <h3>Metas e campanhas 2027</h3>
       <p>Meta de cada mês dividida entre hotel e creche, custo, calendário de feriados e férias e 14 campanhas para bater ou passar a meta.</p>
@@ -120,6 +130,11 @@ html{scroll-behavior:smooth}
   </div>
 </div></section>
 
+<div class="view" id="v-comparativo" hidden>
+<div class="band vhead" style="padding-top:0"><div class="wrap">
+  <a class="back" href="#menu-quadros" data-view="">← Voltar ao Menu</a>
+  <div class="vtitle "><span class="qd-ico" aria-hidden="true">📊</span><div><h2 tabindex="-1">Comparativo 2023–2026</h2><p>Faturamento de hotel e day care ano a ano e mês a mês e o que o histórico ensina para a meta. <a href="https://claude.ai/artifact/4PYWim4vE1bsvMoaBHZCBC" target="_blank" rel="noopener">Abrir o relatório completo ↗</a></p></div></div>
+</div></div>
 <section class="band" id="historico" style="padding-top:0"><div class="wrap">
   <h2>De onde viemos: 2023 a 2026</h2>
   <p class="sub">Hotel e day care faturavam de R$ 225 mil a R$ 243 mil por ano até 2025. Em 2026 foram R$ 161.736 até 20/12, 36% abaixo de 2025 de janeiro a outubro. A meta de R$ 200 mil fica abaixo do que o segmento já fazia, então é uma volta ao patamar, não um recorde.</p>
@@ -154,6 +169,13 @@ html{scroll-behavior:smooth}
   <p class="note">Fontes: 2023 a nov/25, painel de vendas da rede com filtro Animaniacs (só Tatuapé), pela data da venda. Dez/25 em diante, TecPet da Nave Tatuapé, pelo pagamento. Nov/25 ficou quase zerado (R$ 240) na troca de sistema, por isso a comparação usa janeiro a outubro. As duas fontes medem de jeitos diferentes, então a comparação entre anos é indicativa. Relatório completo: <a href="https://claude.ai/artifact/4PYWim4vE1bsvMoaBHZCBC" target="_blank" rel="noopener">Hotel e Day Care: desempenho 2023–2026</a>.</p>
 </div></section>
 
+</div>
+
+<div class="view" id="v-metas" hidden>
+<div class="band vhead" style="padding-top:0"><div class="wrap">
+  <a class="back" href="#menu-quadros" data-view="">← Voltar ao Menu</a>
+  <div class="vtitle qd-rosa"><span class="qd-ico" aria-hidden="true">🎯</span><div><h2 tabindex="-1">Metas e campanhas 2027</h2><p>Meta de cada mês, cronograma, custo, calendário de oportunidades e campanhas.</p></div></div>
+</div></div>
 <section class="band" id="metas" style="padding-top:0"><div class="wrap">
   <h2>O ano mês a mês</h2>
   <p class="sub">Meta de cada mês dividida em hotel e creche, comparada com o faturado em 2026 e com a linha do custo fixo. Embaixo, férias escolares e feriados prolongados.</p>
@@ -206,6 +228,8 @@ html{scroll-behavior:smooth}
   <div class="sum" id="sum"></div>
   <p class="note">Preços de referência do TecPet: diária de hotel R$ 150, pacotes de hotel a R$ 120 por diária, creche avulsa R$ 100, pacotes de creche 1x R$ 299, 2x R$ 499, 3x R$ 699, 4x R$ 899, 5x R$ 999.</p>
 </div></section>
+
+</div>
 
 <script>
 {
@@ -346,5 +370,19 @@ const render=g=>{
 };
 document.querySelectorAll('.groups button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.groups button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));render(b.dataset.g)}));
 render('todas');
+}
+
+// quadros: mostra uma parte por vez
+{
+const menu=document.getElementById('menu'),views={comparativo:document.getElementById('v-comparativo'),metas:document.getElementById('v-metas')};
+const show=(v,focus)=>{
+  menu.hidden=!!v;
+  Object.entries(views).forEach(([k,el])=>{el.hidden=k!==v});
+  if(focus){const t=v?views[v].querySelector('h2'):menu.querySelector('h2');const top=(v?views[v]:menu).getBoundingClientRect().top+scrollY-8;scrollTo({top:Math.max(0,top)});if(v)t.focus({preventScroll:true});}
+};
+const fromHash=()=>{const h=location.hash.replace('#ver-','');return views[h]?h:''};
+document.querySelectorAll('[data-view]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const v=a.dataset.view;try{history.pushState(null,'',v?'#ver-'+v:location.pathname+location.search)}catch{}show(v,true)}));
+addEventListener('popstate',()=>show(fromHash(),true));
+show(fromHash(),false);
 }
 </script>
