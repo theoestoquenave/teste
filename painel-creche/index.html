@@ -105,18 +105,6 @@
   .mt-camp p { margin: 4px 0 0; font-size: var(--cds-font-size-caption); line-height: 1.45; }
   .mt-pot { color: var(--color-fg-muted); }
   .mt-pot b { color: var(--color-ok); font-weight: var(--cds-font-weight-medium); }
-  .qd { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
-  .qd h2 { margin: 0; }
-  .qd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--cds-gap-lg); }
-  .qd-card { --qd: var(--nave-azul); display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 22px 24px; border: 1px solid var(--color-border-line); border-top: 5px solid var(--qd); border-radius: 18px; background: var(--color-panel); color: var(--color-fg); text-decoration: none; box-shadow: 0 2px 10px light-dark(rgb(0 0 0 / .06), rgb(0 0 0 / .4)); transition: transform .15s, box-shadow .15s; }
-  .qd-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px light-dark(rgb(0 0 0 / .1), rgb(0 0 0 / .5)); }
-  .qd-card:focus-visible { outline: 2px solid var(--qd); outline-offset: 3px; }
-  .qd-card.qd-rosa { --qd: var(--nave-rosa); }
-  .qd-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; font-size: 24px; background: color-mix(in srgb, var(--qd) 14%, transparent); }
-  .qd-card h3 { margin: 4px 0 0; font-size: 1.2rem; font-weight: var(--cds-font-weight-medium); }
-  .qd-card p { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; }
-  .qd-pill { align-self: flex-start; margin-top: auto; padding: 6px 14px; border-radius: 999px; font-size: var(--cds-font-size-caption); font-weight: 600; color: var(--qd); background: color-mix(in srgb, var(--qd) 13%, transparent); font-variant-numeric: tabular-nums; }
-  @media print { .qd { display: none; } }
   @media print { .cz-tablewrap.cz-tall { max-height: none; overflow: visible; } .cz-nav, .cz-tabs { display: none; } #freelancers, #metas { break-before: page; } }
 </style>
 
@@ -129,27 +117,6 @@
       <button type="button" role="tab" id="tab-metas" aria-controls="metas" aria-selected="false" data-tab="metas" tabindex="-1">Metas 2027</button>
     </div>
   </header>
-
-  <section class="qd" id="quadros" aria-labelledby="quadros-titulo">
-    <div>
-      <h2 id="quadros-titulo">Explore os quadros</h2>
-      <p class="cz-muted">Escolha um tema para abrir a análise completa. Cada quadro abre numa nova aba.</p>
-    </div>
-    <div class="qd-grid">
-      <a class="qd-card" href="https://claude.ai/artifact/4PYWim4vE1bsvMoaBHZCBC" target="_blank" rel="noopener">
-        <span class="qd-ico" aria-hidden="true">📊</span>
-        <h3>Comparativo 2023–2026</h3>
-        <p>Faturamento de hotel e day care ano a ano e mês a mês, de 2023 a 2026, com movimento, pacotes e serviços junto com a estadia.</p>
-        <span class="qd-pill">2026: R$ 161.736 · −36% vs 2025 (jan–out)</span>
-      </a>
-      <a class="qd-card qd-rosa" href="https://claude.ai/artifact/6gsf6P6sTv8hv9LWhoEBtq" target="_blank" rel="noopener">
-        <span class="qd-ico" aria-hidden="true">🎯</span>
-        <h3>Metas e campanhas 2027</h3>
-        <p>Meta de R$ 200 mil dividida por mês, histórico, custo, calendário de feriados e férias e 14 campanhas para bater ou passar a meta.</p>
-        <span class="qd-pill">2027: <span data-draw="qd-pct" data-source="metas_resumo" data-field="pctAno" data-row="0">—</span> da meta já faturado</span>
-      </a>
-    </div>
-  </section>
 
   <section class="cz-panel" id="operacao" role="tabpanel" aria-labelledby="tab-operacao">
   <div class="cz-head">
@@ -1286,7 +1253,6 @@
 
   cz.kpi('mk-feito', 'metas_resumo', 'faturado', (v) => cz.brl.format(v));
   cz.kpi('mk-pct', 'metas_resumo', 'pctAno', (v) => String(v).replace('.', ',') + '%');
-  cz.kpi('qd-pct', 'metas_resumo', 'pctAno', (v) => String(v).replace('.', ',') + '%');
 
   dash.draw('ch-metas', (el) => {
     const s = dash.data('metas_2027');

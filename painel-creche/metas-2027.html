@@ -73,6 +73,17 @@ td.m{font-weight:600;white-space:nowrap}
 .hist-pts .to{color:var(--red);font-weight:600}
 .sp{margin-top:28px}
 @media(max-width:640px){.hist-pts{grid-template-columns:1fr}}
+.qd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:16px}
+.qd-card{--qd:var(--red);display:flex;flex-direction:column;gap:10px;min-width:0;padding:22px 24px;border:1px solid var(--line);border-top:5px solid var(--qd);border-radius:18px;background:var(--bg);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px light-dark(rgb(0 0 0/.06),rgb(0 0 0/.45));transition:transform .15s,box-shadow .15s}
+.qd-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px light-dark(rgb(0 0 0/.1),rgb(0 0 0/.55))}
+.qd-card:focus-visible{outline:2px solid var(--qd);outline-offset:3px}
+.qd-card.qd-rosa{--qd:var(--grey)}
+.qd-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;font-size:24px;background:color-mix(in srgb,var(--qd) 14%,transparent)}
+.qd-card h3{margin:4px 0 0;font-size:20px;font-weight:600}
+.qd-card p{margin:0;color:var(--mute);font-size:15px;line-height:1.5}
+.qd-pill{align-self:flex-start;margin-top:auto;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--qd);background:color-mix(in srgb,var(--qd) 13%,transparent);font-variant-numeric:tabular-nums}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.qd-card{transition:none}}
 </style>
 
 <header class="band top"><div class="wrap head">
@@ -91,6 +102,25 @@ td.m{font-weight:600;white-space:nowrap}
 </div></header>
 
 <section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Explore os quadros</h2>
+  <p class="sub" style="margin:0">Escolha um tema abaixo para abrir a análise completa.</p>
+  <div class="qd-grid">
+    <a class="qd-card" href="#historico">
+      <span class="qd-ico" aria-hidden="true">📊</span>
+      <h3>Comparativo 2023–2026</h3>
+      <p>Faturamento de hotel e day care ano a ano e mês a mês, de 2023 a 2026, e o que o histórico ensina para a meta.</p>
+      <span class="qd-pill">2026: −36% vs 2025 (jan a out)</span>
+    </a>
+    <a class="qd-card qd-rosa" href="#metas">
+      <span class="qd-ico" aria-hidden="true">🎯</span>
+      <h3>Metas e campanhas 2027</h3>
+      <p>Meta de cada mês dividida entre hotel e creche, custo, calendário de feriados e férias e 14 campanhas para bater ou passar a meta.</p>
+      <span class="qd-pill">Meta R$ 200 mil · +R$ 61.550 em campanhas</span>
+    </a>
+  </div>
+</div></section>
+
+<section class="band" id="historico" style="padding-top:0"><div class="wrap">
   <h2>De onde viemos: 2023 a 2026</h2>
   <p class="sub">Hotel e day care faturavam de R$ 225 mil a R$ 243 mil por ano até 2025. Em 2026 foram R$ 161.736 até 20/12, 36% abaixo de 2025 de janeiro a outubro. A meta de R$ 200 mil fica abaixo do que o segmento já fazia, então é uma volta ao patamar, não um recorde.</p>
   <div class="fig" id="hist" role="img" aria-label="Faturamento de hotel e day care por mês, uma linha por ano de 2023 a 2026; 2026 é a linha mais baixa na maior parte do ano e dezembro é o mês mais alto em todos os anos"></div>
@@ -124,7 +154,7 @@ td.m{font-weight:600;white-space:nowrap}
   <p class="note">Fontes: 2023 a nov/25, painel de vendas da rede com filtro Animaniacs (só Tatuapé), pela data da venda. Dez/25 em diante, TecPet da Nave Tatuapé, pelo pagamento. Nov/25 ficou quase zerado (R$ 240) na troca de sistema, por isso a comparação usa janeiro a outubro. As duas fontes medem de jeitos diferentes, então a comparação entre anos é indicativa. Relatório completo: <a href="https://claude.ai/artifact/4PYWim4vE1bsvMoaBHZCBC" target="_blank" rel="noopener">Hotel e Day Care: desempenho 2023–2026</a>.</p>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<section class="band" id="metas" style="padding-top:0"><div class="wrap">
   <h2>O ano mês a mês</h2>
   <p class="sub">Meta de cada mês dividida em hotel e creche, comparada com o faturado em 2026 e com a linha do custo fixo. Embaixo, férias escolares e feriados prolongados.</p>
   <div class="fig" id="chart" role="img" aria-label="Metas mensais de 2027 em barras empilhadas de hotel e creche, com a linha de custo fixo de 10 mil reais e o realizado de 2026"></div>
