@@ -94,6 +94,8 @@ td.m{font-weight:600;white-space:nowrap}
 .view:not([hidden]){animation:vin .25s ease-out}
 @keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.view:not([hidden]){animation:none}}
+.ev.c b{color:var(--y24)}
+.ev.c em b{color:var(--good);font-weight:600}
 </style>
 
 <header class="band top"><div class="wrap head">
@@ -133,17 +135,11 @@ td.m{font-weight:600;white-space:nowrap}
       <p>Faturamento do setor contra o custo de pessoal do hotel, em 2026 e no plano de 2027.</p>
       <span class="qd-pill">Margem 37% · sobra de R$ 73.750</span>
     </a>
-    <a class="qd-card" style="--qd:var(--y23)" href="#ver-calendario" data-view="calendario">
+    <a class="qd-card" style="--qd:var(--y24)" href="#ver-calendario" data-view="calendario">
       <span class="qd-ico" aria-hidden="true">🗓️</span>
-      <h3>Calendário de oportunidades</h3>
-      <p>Feriados prolongados, pontes, férias escolares e datas pet que ajudam a vender diárias em 2027.</p>
-      <span class="qd-pill">13 feriados prolongados · 3 férias</span>
-    </a>
-    <a class="qd-card" style="--qd:var(--y24)" href="#ver-campanhas" data-view="campanhas">
-      <span class="qd-ico" aria-hidden="true">🚀</span>
-      <h3>Campanhas 2027</h3>
-      <p>Ações para encher os picos, salvar os meses fracos e crescer a creche, com potencial estimado.</p>
-      <span class="qd-pill">14 campanhas · +R$ 61.550</span>
+      <h3>Calendário e campanhas 2027</h3>
+      <p>Feriados, pontes, férias e datas pet de cada mês, com as campanhas para lançar em cada um e o potencial para bater ou passar a meta.</p>
+      <span class="qd-pill">13 feriados prolongados · 14 campanhas · +R$ 61.550</span>
     </a>
   </div>
 </div></section>
@@ -234,21 +230,17 @@ td.m{font-weight:600;white-space:nowrap}
 <div class="view" id="v-calendario" hidden>
 <div class="band vhead" style="padding-top:0"><div class="wrap">
   <a class="back" href="#menu-quadros" data-view="">← Voltar ao Menu</a>
-  <div class="vtitle" style="--qd:var(--y23)"><span class="qd-ico" aria-hidden="true">🗓️</span><div><h2 tabindex="-1">Calendário de oportunidades</h2><p>Feriados, pontes, férias escolares e datas pet de 2027, mês a mês.</p></div></div>
+  <div class="vtitle" style="--qd:var(--y24)"><span class="qd-ico" aria-hidden="true">🗓️</span><div><h2 tabindex="-1">Calendário e campanhas 2027</h2><p>As datas de cada mês e as campanhas para aproveitar cada uma.</p></div></div>
 </div></div>
 <section class="band" style="padding-top:0"><div class="wrap">
-  <p class="sub">Feriados nacionais e de São Paulo, pontes, férias escolares e datas pet. Feriado prolongado em azul, com o número de noites que dá para vender.</p>
+  <h2>Calendário mês a mês</h2>
+  <p class="sub">Feriados nacionais e de São Paulo, pontes, férias escolares e datas pet. Feriado prolongado em azul, com o número de noites que dá para vender. Em roxo, as campanhas para lançar no mês.</p>
   <div class="cal" id="cal"></div>
   <p class="note">Férias escolares são aproximadas. Confirme no calendário da rede estadual de SP e das escolas particulares da região quando sair.</p>
 </div></section>
-</div>
 
-<div class="view" id="v-campanhas" hidden>
-<div class="band vhead" style="padding-top:0"><div class="wrap">
-  <a class="back" href="#menu-quadros" data-view="">← Voltar ao Menu</a>
-  <div class="vtitle" style="--qd:var(--y24)"><span class="qd-ico" aria-hidden="true">🚀</span><div><h2 tabindex="-1">Campanhas 2027</h2><p>Ideias para bater e passar a meta, com mês de lançamento e potencial.</p></div></div>
-</div></div>
 <section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Todas as campanhas</h2>
   <p class="sub">Cada campanha com o mês de lançamento e o potencial estimado. As estimativas usam os preços de tabela e são conservadoras.</p>
   <div class="groups" role="group" aria-label="Filtrar campanhas">
     <button type="button" data-g="todas" aria-pressed="true">Todas</button>
@@ -401,6 +393,17 @@ const render=g=>{
   sBox.innerHTML=`<div><b>+${brl(tot)}</b><span>potencial somado ${g==='todas'?'de todas as campanhas':'deste grupo'}</span></div><div><b>${brl(200000+(g==='todas'?tot:0))}</b><span>${g==='todas'?'se todas derem certo (meta + potencial)':'meta do ano'}</span></div><div><b>${list.length}</b><span>campanhas</span></div>`;
 };
 document.querySelectorAll('.groups button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.groups button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));render(b.dataset.g)}));
+// campanhas no calendário: cada uma aparece no mês de lançamento
+{
+  const MA=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  document.querySelectorAll('#cal .mon').forEach((mon,i)=>{
+    camps.filter(c=>c[1]===MA[i]).forEach(c=>{
+      const d=document.createElement('div');d.className='ev c';
+      d.innerHTML=`<b>lançar</b><span>${c[2]}<em>${c[4]?`potencial <b>+${brl(c[4])}</b> · `:''}${c[5]}</em></span>`;
+      mon.appendChild(d);
+    });
+  });
+}
 render('todas');
 }
 
