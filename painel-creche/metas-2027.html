@@ -73,7 +73,7 @@ td.m{font-weight:600;white-space:nowrap}
 .hist-pts .to{color:var(--red);font-weight:600}
 .sp{margin-top:28px}
 @media(max-width:640px){.hist-pts{grid-template-columns:1fr}}
-.qd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:16px}
+.qd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px;margin-top:16px}
 .qd-card{--qd:var(--red);display:flex;flex-direction:column;gap:10px;min-width:0;padding:22px 24px;border:1px solid var(--line);border-top:5px solid var(--qd);border-radius:18px;background:var(--bg);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px light-dark(rgb(0 0 0/.06),rgb(0 0 0/.45));transition:transform .15s,box-shadow .15s}
 .qd-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px light-dark(rgb(0 0 0/.1),rgb(0 0 0/.55))}
 .qd-card:focus-visible{outline:2px solid var(--qd);outline-offset:3px}
@@ -121,11 +121,29 @@ td.m{font-weight:600;white-space:nowrap}
       <p>Faturamento de hotel e day care ano a ano e mês a mês, de 2023 a 2026, e o que o histórico ensina para a meta.</p>
       <span class="qd-pill">2026: −36% vs 2025 (jan a out)</span>
     </a>
-    <a class="qd-card qd-rosa" href="#ver-metas" data-view="metas">
-      <span class="qd-ico" aria-hidden="true">🎯</span>
-      <h3>Metas e campanhas 2027</h3>
-      <p>Meta de cada mês dividida entre hotel e creche, custo, calendário de feriados e férias e 14 campanhas para bater ou passar a meta.</p>
-      <span class="qd-pill">Meta R$ 200 mil · +R$ 61.550 em campanhas</span>
+    <a class="qd-card" style="--qd:var(--grey)" href="#ver-metas" data-view="metas">
+      <span class="qd-ico" aria-hidden="true">📈</span>
+      <h3>Metas mês a mês</h3>
+      <p>Meta de R$ 200 mil dividida por mês entre hotel e creche, comparada com 2026, com a meta mínima e o cronograma.</p>
+      <span class="qd-pill">3 meses no limite: mai, jun, set</span>
+    </a>
+    <a class="qd-card" style="--qd:var(--good)" href="#ver-custo" data-view="custo">
+      <span class="qd-ico" aria-hidden="true">💰</span>
+      <h3>Faturamento e custo</h3>
+      <p>Faturamento do setor contra o custo de pessoal do hotel, em 2026 e no plano de 2027.</p>
+      <span class="qd-pill">Margem 37% · sobra de R$ 73.750</span>
+    </a>
+    <a class="qd-card" style="--qd:var(--y23)" href="#ver-calendario" data-view="calendario">
+      <span class="qd-ico" aria-hidden="true">🗓️</span>
+      <h3>Calendário de oportunidades</h3>
+      <p>Feriados prolongados, pontes, férias escolares e datas pet que ajudam a vender diárias em 2027.</p>
+      <span class="qd-pill">13 feriados prolongados · 3 férias</span>
+    </a>
+    <a class="qd-card" style="--qd:var(--y24)" href="#ver-campanhas" data-view="campanhas">
+      <span class="qd-ico" aria-hidden="true">🚀</span>
+      <h3>Campanhas 2027</h3>
+      <p>Ações para encher os picos, salvar os meses fracos e crescer a creche, com potencial estimado.</p>
+      <span class="qd-pill">14 campanhas · +R$ 61.550</span>
     </a>
   </div>
 </div></section>
@@ -174,7 +192,7 @@ td.m{font-weight:600;white-space:nowrap}
 <div class="view" id="v-metas" hidden>
 <div class="band vhead" style="padding-top:0"><div class="wrap">
   <a class="back" href="#menu-quadros" data-view="">← Voltar ao Menu</a>
-  <div class="vtitle qd-rosa"><span class="qd-ico" aria-hidden="true">🎯</span><div><h2 tabindex="-1">Metas e campanhas 2027</h2><p>Meta de cada mês, cronograma, custo, calendário de oportunidades e campanhas.</p></div></div>
+  <div class="vtitle" style="--qd:var(--grey)"><span class="qd-ico" aria-hidden="true">📈</span><div><h2 tabindex="-1">Metas mês a mês</h2><p>Meta de cada mês dividida entre hotel e creche, comparada com 2026, e o cronograma do ano.</p></div></div>
 </div></div>
 <section class="band" id="metas" style="padding-top:0"><div class="wrap">
   <h2>O ano mês a mês</h2>
@@ -191,9 +209,14 @@ td.m{font-weight:600;white-space:nowrap}
     <tbody></tbody>
   </table></div>
 </div></section>
+</div>
 
+<div class="view" id="v-custo" hidden>
+<div class="band vhead" style="padding-top:0"><div class="wrap">
+  <a class="back" href="#menu-quadros" data-view="">← Voltar ao Menu</a>
+  <div class="vtitle" style="--qd:var(--good)"><span class="qd-ico" aria-hidden="true">💰</span><div><h2 tabindex="-1">Faturamento e custo</h2><p>2026 realizado e 2027 planejado: faturamento, pessoal do hotel, sobra e margem.</p></div></div>
+</div></div>
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Faturamento e custo: 2026 realizado e 2027 planejado</h2>
   <p class="sub">Faturamento do setor (hotel e creche) e custo de pessoal do hotel em cada ano. Em 2027 o faturamento cresce 25% e o pessoal também, então a margem fica nos mesmos 37%. Insumos, contas, férias e encargos não entram em nenhum dos dois anos.</p>
   <div class="scroll"><table class="stack" id="ctab">
     <thead><tr><th></th><th class="n">2026 realizado</th><th class="n">2027 planejado</th><th class="n">Diferença</th></tr></thead>
@@ -206,16 +229,26 @@ td.m{font-weight:600;white-space:nowrap}
   </table></div>
   <p class="note">2026: faturas válidas de hotel e creche no TecPet pelo mês de vencimento, lidas em 14/12/2026, com dezembro ainda em aberto. Pessoal de 2026 soma a equipe fixa, calculada com o mesmo valor de 2027 e 13º, e os plantões de freelancer pagos até 09/12. 2027: meta do setor e planilha Custo do hotel Tatuapé 2027, com plantão pago em todas as noites e domingos do ano, mesmo sem hóspede.</p>
 </div></section>
+</div>
 
+<div class="view" id="v-calendario" hidden>
+<div class="band vhead" style="padding-top:0"><div class="wrap">
+  <a class="back" href="#menu-quadros" data-view="">← Voltar ao Menu</a>
+  <div class="vtitle" style="--qd:var(--y23)"><span class="qd-ico" aria-hidden="true">🗓️</span><div><h2 tabindex="-1">Calendário de oportunidades</h2><p>Feriados, pontes, férias escolares e datas pet de 2027, mês a mês.</p></div></div>
+</div></div>
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Calendário de oportunidades 2027</h2>
   <p class="sub">Feriados nacionais e de São Paulo, pontes, férias escolares e datas pet. Feriado prolongado em azul, com o número de noites que dá para vender.</p>
   <div class="cal" id="cal"></div>
   <p class="note">Férias escolares são aproximadas. Confirme no calendário da rede estadual de SP e das escolas particulares da região quando sair.</p>
 </div></section>
+</div>
 
+<div class="view" id="v-campanhas" hidden>
+<div class="band vhead" style="padding-top:0"><div class="wrap">
+  <a class="back" href="#menu-quadros" data-view="">← Voltar ao Menu</a>
+  <div class="vtitle" style="--qd:var(--y24)"><span class="qd-ico" aria-hidden="true">🚀</span><div><h2 tabindex="-1">Campanhas 2027</h2><p>Ideias para bater e passar a meta, com mês de lançamento e potencial.</p></div></div>
+</div></div>
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Campanhas para bater e passar a meta</h2>
   <p class="sub">Cada campanha com o mês de lançamento e o potencial estimado. As estimativas usam os preços de tabela e são conservadoras.</p>
   <div class="groups" role="group" aria-label="Filtrar campanhas">
     <button type="button" data-g="todas" aria-pressed="true">Todas</button>
@@ -228,7 +261,6 @@ td.m{font-weight:600;white-space:nowrap}
   <div class="sum" id="sum"></div>
   <p class="note">Preços de referência do TecPet: diária de hotel R$ 150, pacotes de hotel a R$ 120 por diária, creche avulsa R$ 100, pacotes de creche 1x R$ 299, 2x R$ 499, 3x R$ 699, 4x R$ 899, 5x R$ 999.</p>
 </div></section>
-
 </div>
 
 <script>
@@ -374,7 +406,7 @@ render('todas');
 
 // quadros: mostra uma parte por vez
 {
-const menu=document.getElementById('menu'),views={comparativo:document.getElementById('v-comparativo'),metas:document.getElementById('v-metas')};
+const menu=document.getElementById('menu'),views=Object.fromEntries([...document.querySelectorAll('.view')].map(v=>[v.id.slice(2),v]));
 const show=(v,focus)=>{
   menu.hidden=!!v;
   Object.entries(views).forEach(([k,el])=>{el.hidden=k!==v});
