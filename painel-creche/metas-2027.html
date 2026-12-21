@@ -387,7 +387,8 @@ const camps=[
 ];
 const cBox=document.getElementById('camps'),sBox=document.getElementById('sum');
 const render=g=>{
-  const list=camps.filter(c=>g==='todas'||c[0]===g);
+  const ord=c=>{const i=M.indexOf(c[1]);return i<0?12:i};
+  const list=camps.filter(c=>g==='todas'||c[0]===g).sort((a,b)=>ord(a)-ord(b));
   cBox.innerHTML=list.map(c=>`<div class="camp"><div class="when">${c[1]}</div><div><h3>${c[2]}</h3><p>${c[3]}</p><div class="pot">${c[4]?`Potencial: <b>+${brl(c[4])}</b> · `:''}${c[5]}</div></div></div>`).join('');
   const tot=list.reduce((a,c)=>a+(c[4]||0),0);
   sBox.innerHTML=`<div><b>+${brl(tot)}</b><span>potencial somado ${g==='todas'?'de todas as campanhas':'deste grupo'}</span></div><div><b>${brl(200000+(g==='todas'?tot:0))}</b><span>${g==='todas'?'se todas derem certo (meta + potencial)':'meta do ano'}</span></div><div><b>${list.length}</b><span>campanhas</span></div>`;
