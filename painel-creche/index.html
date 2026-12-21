@@ -128,7 +128,7 @@
     </div>
     <div class="cz-card" id="entradas">
       <h3>Recebimento de cada entrada</h3>
-      <p class="cz-muted">Uma linha por estadia, no dia da primeira diária. Marque cada passo quando for feito: fica salvo para toda a equipe. Aparecem as entradas dos próximos 14 dias e as dos últimos 7 dias que ainda têm passo pendente. "Em aberto no TecPet" soma as faturas não pagas do tutor, para conferir o passo "Diárias pagas".</p>
+      <p class="cz-muted">Uma linha por estadia, no dia da primeira diária. Marque cada passo quando for feito: fica salvo para toda a equipe. Aparecem os pets que estão no hotel agora, as entradas dos próximos 14 dias e as dos últimos 7 dias que ainda têm passo pendente. "Em aberto no TecPet" soma as faturas não pagas do tutor, para conferir o passo "Diárias pagas".</p>
       <p class="cz-muted cz-bad" id="entradas-erro" hidden>Não foi salvo: só quem pode editar o painel consegue marcar os passos.</p>
       <div class="cz-tablewrap">
         <table data-source="entradas" data-row-key="id">
@@ -572,7 +572,7 @@
   dash.calc('entradas', {
     inputs: ['estadias', 'faturas', 'entradas_check'],
     title: 'Entradas no hotel e passos do recebimento',
-    description: 'Estadias que começam nos próximos 14 dias, e as dos últimos 7 dias com passo pendente, com os passos marcados pela equipe e o total em aberto do tutor nas faturas.',
+    description: 'Pets hospedados agora, estadias que começam nos próximos 14 dias e as dos últimos 7 dias com passo pendente, com os passos marcados pela equipe e o total em aberto do tutor nas faturas.',
     fn: (estadias, faturas, marcados) => {
       const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
       const soma = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
@@ -588,15 +588,16 @@
       const marc = new Map(marcados.map((m) => [m.id, m]));
       const rows = [];
       for (const e of estadias) {
-        if (!e.entrada || e.entrada < ini || e.entrada > fim) continue;
+        const hospedado = !!e.entrada && e.entrada <= hoje && (e.saida || '') > hoje;
+        if (!hospedado && (!e.entrada || e.entrada < ini || e.entrada > fim)) continue;
         const docId = `${e.clienteId}-${e.entrada}-${slug(e.pet)}`;
         const m = marc.get(docId) || {};
-        const r = { id: e.id, docId, entrada: e.entrada, pet: e.pet, cliente: e.cliente, noites: +e.noites || 0,
+        const r = { id: e.id, docId, entrada: e.entrada, saida: e.saida, hospedado, pet: e.pet, cliente: e.cliente, noites: +e.noites || 0,
           abertoCliente: Math.round((aberto.get(String(e.clienteId)) || 0) * 100) / 100 };
         let feitos = 0;
         for (const k of CZ_PASSOS) { r[k] = m['p_' + k] === true; if (r[k]) feitos++; }
         r.feitos = feitos;
-        if (e.entrada >= hoje || feitos < CZ_PASSOS.length) rows.push(r);
+        if (hospedado || e.entrada >= hoje || feitos < CZ_PASSOS.length) rows.push(r);
       }
       return rows.sort((a, b) => a.entrada.localeCompare(b.entrada) || String(a.pet).localeCompare(String(b.pet)));
     },
@@ -622,7 +623,7 @@
     const s = dash.data('entradas');
     tb.replaceChildren();
     if (s.status !== 'ok' || !Array.isArray(s.data)) return;
-    if (!s.data.length) return cz.vazio(tb, 10, 'Nenhuma entrada no hotel nos próximos 14 dias.');
+    if (!s.data.length) return cz.vazio(tb, 10, 'Nenhum pet no hotel agora nem entrada nos próximos 14 dias.');
     const hoje = cz.hoje();
     for (const r of s.data) {
       const chks = CZ_PASSOS.map((k) => {
@@ -634,10 +635,13 @@
         return { v: i, cls: 'cz-chk' };
       });
       const quando = r.entrada === hoje ? 'hoje' : cz.diaSem(r.entrada);
+      const nome = document.createElement('span');
+      nome.textContent = r.pet;
+      if (r.hospedado) { nome.append(' '); nome.appendChild(cz.pill('no hotel até ' + cz.data(r.saida), 'cz-ok')); }
       const aberto = r.abertoCliente > 0 ? cz.pill(cz.brl.format(r.abertoCliente), 'cz-bad') : cz.pill('nada', 'cz-ok');
       const total = CZ_PASSOS.length;
       const feito = cz.pill(`${r.feitos}/${total}`, r.feitos === total ? 'cz-ok' : (r.entrada <= hoje ? 'cz-bad' : 'cz-neu'));
-      cz.row(tb, [{ v: `${quando} ${cz.data(r.entrada)}`, cls: 'cz-nw' }, r.pet, r.cliente, { v: r.noites, cls: 'cz-num' }, ...chks, { v: aberto, cls: 'cz-num' }, { v: feito, cls: 'cz-num' }], r.id);
+      cz.row(tb, [{ v: `${quando} ${cz.data(r.entrada)}`, cls: 'cz-nw' }, nome, r.cliente, { v: r.noites, cls: 'cz-num' }, ...chks, { v: aberto, cls: 'cz-num' }, { v: feito, cls: 'cz-num' }], r.id);
     }
   });
 
