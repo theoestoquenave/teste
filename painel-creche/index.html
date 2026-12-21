@@ -40,6 +40,10 @@
   .cz td.cz-num, .cz th.cz-num { text-align: right; white-space: nowrap; }
   .cz td.cz-nw { white-space: nowrap; }
   .cz-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); white-space: nowrap; border: 1px solid currentColor; }
+  .cz th.cz-chk, .cz td.cz-chk { text-align: center; }
+  .cz th.cz-chk { white-space: normal; min-width: 64px; line-height: 1.2; }
+  .cz td.cz-chk input { width: 18px; height: 18px; margin: 0; accent-color: var(--nave-azul); cursor: pointer; }
+  .cz td.cz-chk input:disabled { cursor: default; }
   .cz-ok { color: var(--color-ok); } .cz-warn { color: var(--color-warn); } .cz-bad { color: var(--color-bad); } .cz-neu { color: var(--color-fg-muted); }
   .cz-bar { display: inline-block; width: 60px; height: 6px; border-radius: 3px; background: var(--cds-chart-grid); vertical-align: middle; margin-right: 6px; overflow: hidden; }
   .cz-bar > i { display: block; height: 100%; background: var(--cz-c1); }
@@ -119,6 +123,17 @@
         <table data-source="estadias" data-row-key="id">
           <thead><tr><th data-field="pet">Pet</th><th data-field="cliente">Tutor</th><th data-field="telefone">Telefone</th><th data-field="entrada">Entrada</th><th data-field="saida">Saída</th><th class="cz-num" data-field="noites">Noites</th><th data-field="situacao">Situação</th></tr></thead>
           <tbody data-draw="tb-estadias"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="cz-card" id="entradas">
+      <h3>Recebimento de cada entrada</h3>
+      <p class="cz-muted">Uma linha por estadia, no dia da primeira diária. Marque cada passo quando for feito: fica salvo para toda a equipe. Aparecem as entradas dos próximos 14 dias e as dos últimos 7 dias que ainda têm passo pendente. "Em aberto no TecPet" soma as faturas não pagas do tutor, para conferir o passo "Diárias pagas".</p>
+      <p class="cz-muted cz-bad" id="entradas-erro" hidden>Não foi salvo: só quem pode editar o painel consegue marcar os passos.</p>
+      <div class="cz-tablewrap">
+        <table data-source="entradas" data-row-key="id">
+          <thead><tr><th data-field="entrada">Entrada</th><th data-field="pet">Pet</th><th data-field="cliente">Tutor</th><th class="cz-num" data-field="noites">Noites</th><th class="cz-chk" data-field="fatura">Fatura enviada</th><th class="cz-chk" data-field="confirmou">Confirmado (2 dias antes)</th><th class="cz-chk" data-field="vacinas">Vacinas e antipulgas</th><th class="cz-chk" data-field="checklist">Check-list assinado</th><th class="cz-chk" data-field="contrato">Contrato assinado</th><th class="cz-chk" data-field="pago">Diárias pagas</th><th class="cz-chk" data-field="avisado">Ficha no box e tutor avisado</th><th class="cz-num" data-field="abertoCliente">Em aberto no TecPet</th><th class="cz-num" data-field="feitos">Feito</th></tr></thead>
+          <tbody data-draw="tb-entradas"></tbody>
         </table>
       </div>
     </div>
@@ -547,6 +562,82 @@
     for (const e of rs) {
       const p = cz.pill(e.situacao, e.situacao === 'Hospedado agora' ? 'cz-ok' : 'cz-neu');
       cz.row(tb, [e.pet, e.cliente, { v: e.telefone, cls: 'cz-nw' }, { v: cz.data(e.entrada), cls: 'cz-nw' }, { v: cz.data(e.saida), cls: 'cz-nw' }, { v: e.noites, cls: 'cz-num' }, p], e.id);
+    }
+  });
+
+  // ---------- recebimento: passos de cada entrada no hotel ----------
+  const CZ_PASSOS = ['fatura', 'confirmou', 'vacinas', 'checklist', 'contrato', 'pago', 'avisado'];
+  const CZ_PASSO_NOME = { fatura: 'Fatura enviada', confirmou: 'Confirmado 2 dias antes', vacinas: 'Vacinas e antipulgas', checklist: 'Check-list assinado', contrato: 'Contrato assinado', pago: 'Diárias pagas', avisado: 'Ficha no box e tutor avisado' };
+
+  dash.calc('entradas', {
+    inputs: ['estadias', 'faturas', 'entradas_check'],
+    title: 'Entradas no hotel e passos do recebimento',
+    description: 'Estadias que começam nos próximos 14 dias, e as dos últimos 7 dias com passo pendente, com os passos marcados pela equipe e o total em aberto do tutor nas faturas.',
+    fn: (estadias, faturas, marcados) => {
+      const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+      const soma = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+      const INICIO = '2026-12-21'; // dia em que a regra de recebimento começou: entradas anteriores não aparecem
+      const ini = [soma(hoje, -7), INICIO].sort()[1], fim = soma(hoje, 14);
+      const slug = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').slice(0, 60);
+      const aberto = new Map();
+      for (const f of faturas) {
+        if (f.valida === false || f.valida === 'false') continue;
+        const v = +f.aberto || 0;
+        if (v > 0) aberto.set(String(f.clienteId), (aberto.get(String(f.clienteId)) || 0) + v);
+      }
+      const marc = new Map(marcados.map((m) => [m.id, m]));
+      const rows = [];
+      for (const e of estadias) {
+        if (!e.entrada || e.entrada < ini || e.entrada > fim) continue;
+        const docId = `${e.clienteId}-${e.entrada}-${slug(e.pet)}`;
+        const m = marc.get(docId) || {};
+        const r = { id: e.id, docId, entrada: e.entrada, pet: e.pet, cliente: e.cliente, noites: +e.noites || 0,
+          abertoCliente: Math.round((aberto.get(String(e.clienteId)) || 0) * 100) / 100 };
+        let feitos = 0;
+        for (const k of CZ_PASSOS) { r[k] = m['p_' + k] === true; if (r[k]) feitos++; }
+        r.feitos = feitos;
+        if (e.entrada >= hoje || feitos < CZ_PASSOS.length) rows.push(r);
+      }
+      return rows.sort((a, b) => a.entrada.localeCompare(b.entrada) || String(a.pet).localeCompare(String(b.pet)));
+    },
+  });
+
+  async function czSalvarPasso(r, passo, valor, input) {
+    input.disabled = true;
+    let salvo = true;
+    try {
+      const db = await claude.use('db');
+      const doc = { estadia: r.id, pet: r.pet, entrada: r.entrada, atualizadoEm: new Date().toISOString() };
+      for (const k of CZ_PASSOS) doc['p_' + k] = k === passo ? valor : r[k] === true;
+      await db.doc(`data/hotel/entradas/${r.docId}`).set(doc);
+    } catch (err) {
+      salvo = false;
+      input.checked = !valor;
+    }
+    input.disabled = false;
+    document.querySelectorAll('#entradas-erro').forEach((p) => { p.hidden = salvo; });
+  }
+
+  dash.draw('tb-entradas', (tb) => {
+    const s = dash.data('entradas');
+    tb.replaceChildren();
+    if (s.status !== 'ok' || !Array.isArray(s.data)) return;
+    if (!s.data.length) return cz.vazio(tb, 13, 'Nenhuma entrada no hotel nos próximos 14 dias.');
+    const hoje = cz.hoje();
+    for (const r of s.data) {
+      const chks = CZ_PASSOS.map((k) => {
+        const i = document.createElement('input');
+        i.type = 'checkbox';
+        i.checked = r[k];
+        i.setAttribute('aria-label', `${CZ_PASSO_NOME[k]}: ${r.pet}`);
+        i.addEventListener('change', () => czSalvarPasso(r, k, i.checked, i));
+        return { v: i, cls: 'cz-chk' };
+      });
+      const quando = r.entrada === hoje ? 'hoje' : cz.diaSem(r.entrada);
+      const aberto = r.abertoCliente > 0 ? cz.pill(cz.brl.format(r.abertoCliente), 'cz-bad') : cz.pill('nada', 'cz-ok');
+      const total = CZ_PASSOS.length;
+      const feito = cz.pill(`${r.feitos}/${total}`, r.feitos === total ? 'cz-ok' : (r.entrada <= hoje ? 'cz-bad' : 'cz-neu'));
+      cz.row(tb, [{ v: `${quando} ${cz.data(r.entrada)}`, cls: 'cz-nw' }, r.pet, r.cliente, { v: r.noites, cls: 'cz-num' }, ...chks, { v: aberto, cls: 'cz-num' }, { v: feito, cls: 'cz-num' }], r.id);
     }
   });
 
