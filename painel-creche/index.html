@@ -132,7 +132,7 @@
       <p class="cz-muted cz-bad" id="entradas-erro" hidden>Não foi salvo: só quem pode editar o painel consegue marcar os passos.</p>
       <div class="cz-tablewrap">
         <table data-source="entradas" data-row-key="id">
-          <thead><tr><th data-field="entrada">Entrada</th><th data-field="pet">Pet</th><th data-field="cliente">Tutor</th><th class="cz-num" data-field="noites">Noites</th><th class="cz-chk" data-field="fatura">Fatura enviada</th><th class="cz-chk" data-field="confirmou">Confirmado (2 dias antes)</th><th class="cz-chk" data-field="vacinas">Vacinas e antipulgas</th><th class="cz-chk" data-field="checklist">Check-list assinado</th><th class="cz-chk" data-field="contrato">Contrato assinado</th><th class="cz-chk" data-field="pago">Diárias pagas</th><th class="cz-chk" data-field="avisado">Ficha no box e tutor avisado</th><th class="cz-num" data-field="abertoCliente">Em aberto no TecPet</th><th class="cz-num" data-field="feitos">Feito</th></tr></thead>
+          <thead><tr><th data-field="entrada">Entrada</th><th data-field="pet">Pet</th><th data-field="cliente">Tutor</th><th class="cz-num" data-field="noites">Noites</th><th class="cz-chk" data-field="vacinas">Vacinas e antipulgas</th><th class="cz-chk" data-field="checklist">Check-list assinado</th><th class="cz-chk" data-field="contrato">Contrato assinado</th><th class="cz-chk" data-field="pago">Diárias pagas</th><th class="cz-num" data-field="abertoCliente">Em aberto no TecPet</th><th class="cz-num" data-field="feitos">Feito</th></tr></thead>
           <tbody data-draw="tb-entradas"></tbody>
         </table>
       </div>
@@ -566,8 +566,8 @@
   });
 
   // ---------- recebimento: passos de cada entrada no hotel ----------
-  const CZ_PASSOS = ['fatura', 'confirmou', 'vacinas', 'checklist', 'contrato', 'pago', 'avisado'];
-  const CZ_PASSO_NOME = { fatura: 'Fatura enviada', confirmou: 'Confirmado 2 dias antes', vacinas: 'Vacinas e antipulgas', checklist: 'Check-list assinado', contrato: 'Contrato assinado', pago: 'Diárias pagas', avisado: 'Ficha no box e tutor avisado' };
+  const CZ_PASSOS = ['vacinas', 'checklist', 'contrato', 'pago'];
+  const CZ_PASSO_NOME = { vacinas: 'Vacinas e antipulgas', checklist: 'Check-list assinado', contrato: 'Contrato assinado', pago: 'Diárias pagas' };
 
   dash.calc('entradas', {
     inputs: ['estadias', 'faturas', 'entradas_check'],
@@ -622,7 +622,7 @@
     const s = dash.data('entradas');
     tb.replaceChildren();
     if (s.status !== 'ok' || !Array.isArray(s.data)) return;
-    if (!s.data.length) return cz.vazio(tb, 13, 'Nenhuma entrada no hotel nos próximos 14 dias.');
+    if (!s.data.length) return cz.vazio(tb, 10, 'Nenhuma entrada no hotel nos próximos 14 dias.');
     const hoje = cz.hoje();
     for (const r of s.data) {
       const chks = CZ_PASSOS.map((k) => {
