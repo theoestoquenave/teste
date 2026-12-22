@@ -50,6 +50,10 @@
   .cz-tools { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
   .cz-tools input { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); min-width: 0; flex: 1 1 180px; max-width: 320px; }
   .cz-btn { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 12px; border-radius: var(--cds-radius); border: 1px solid var(--color-fg); background: var(--color-fg); color: var(--color-bg); cursor: pointer; }
+  .cz-acoes { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+  a.cz-btn { text-decoration: none; display: inline-block; }
+  .cz-wa { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
+  @media print { #confirmar-free { display: none; } }
   .cz-btn-2 { background: transparent; color: var(--color-fg); border-color: var(--color-border-line); }
   .cz-btn:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
   .cz-btn:disabled { opacity: .5; cursor: default; }
@@ -160,6 +164,17 @@
           </table>
         </div>
       </div>
+    </div>
+    <div class="cz-card" id="confirmar-free">
+      <h3>Confirmar com o free</h3>
+      <p class="cz-muted">As noites com hotel dos próximos 30 dias, separadas por semana (segunda a domingo). "Abrir no WhatsApp" abre a conversa com a mensagem pronta: escolha o contato do free e envie. "Copiar" copia o texto. O painel não guarda o telefone de ninguém.</p>
+      <div class="cz-tablewrap">
+        <table data-source="plantoes" data-row-key="id">
+          <thead><tr><th data-field="inicio">Noites</th><th class="cz-num" data-field="noites">Qtd.</th><th data-field="pets">Pets por noite</th><th>Mensagem</th></tr></thead>
+          <tbody data-draw="tb-plantoes"></tbody>
+        </table>
+      </div>
+      <p class="cz-muted" id="plantoes-copiado" role="status" hidden>Mensagem copiada.</p>
     </div>
     <div class="cz-card" id="estadias">
       <h3>Hospedados agora e próximas estadias</h3>
@@ -547,6 +562,31 @@
     },
   });
 
+  dash.calc('plantoes', {
+    inputs: ['proximos'],
+    title: 'Sequências de noites de hotel para confirmar com o free',
+    description: 'Noites seguidas com pelo menos um pet em diária 24h nos próximos 30 dias, separadas por semana (segunda a domingo), com o texto da mensagem de confirmação.',
+    fn: (proximos) => {
+      const DS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+      const br = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);
+      const sem = (d) => DS[new Date(d + 'T12:00:00Z').getUTCDay()];
+      const blocos = [];
+      let cur = null;
+      for (const r of proximos || []) {
+        const segunda = new Date(r.data + 'T12:00:00Z').getUTCDay() === 1;
+        if (r.hotel > 0) { if (!cur || segunda) { cur = []; blocos.push(cur); } cur.push(r); } else cur = null;
+      }
+      return blocos.map((b) => {
+        const ini = b[0].data, fim = b[b.length - 1].data;
+        const min = Math.min(...b.map((r) => r.hotel)), max = Math.max(...b.map((r) => r.hotel));
+        const periodo = b.length === 1 ? `a noite de ${br(ini)} (${sem(ini)})` : `as noites de ${br(ini)} (${sem(ini)}) a ${br(fim)} (${sem(fim)})`;
+        const linhas = b.map((r) => `• ${br(r.data)} (${sem(r.data)}): ${r.hotel} ${r.hotel === 1 ? 'pet' : 'pets'}`).join('\n');
+        const texto = `Oi! Tudo bem? Aqui é da Nave Tatuapé. Queria confirmar seu plantão no hotel n${periodo}, ${b.length} ${b.length === 1 ? 'noite' : 'noites'}:\n${linhas}\nConsegue confirmar pra mim? Obrigado!`;
+        return { id: ini, inicio: ini, fim, noites: b.length, pets: min === max ? String(min) : `${min} a ${max}`, texto };
+      });
+    },
+  });
+
   dash.calc('volume', {
     inputs: ['agenda'],
     title: 'Diárias e noites por mês',
@@ -720,6 +760,36 @@
     const rs = s.data.filter((r) => r.hotel > 0);
     if (!rs.length) return cz.vazio(tb, 4, 'Nenhuma noite de hotel nos próximos 30 dias.');
     for (const r of rs) cz.row(tb, [{ v: cz.data(r.data), cls: 'cz-nw' }, cz.diaSem(r.data), { v: r.hotel, cls: 'cz-num' }, r.petsHotel], r.data);
+  });
+
+  dash.draw('tb-plantoes', (tb) => {
+    const s = dash.data('plantoes');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    if (!s.data.length) return cz.vazio(tb, 4, 'Nenhuma noite de hotel nos próximos 30 dias.');
+    for (const r of s.data) {
+      const acoes = document.createElement('span');
+      acoes.className = 'cz-acoes';
+      const wa = document.createElement('a');
+      wa.className = 'cz-btn cz-wa';
+      wa.href = 'https://wa.me/?text=' + encodeURIComponent(r.texto);
+      wa.target = '_blank';
+      wa.rel = 'noopener';
+      wa.textContent = 'Abrir no WhatsApp';
+      const cp = document.createElement('button');
+      cp.type = 'button';
+      cp.className = 'cz-btn cz-btn-2';
+      cp.textContent = 'Copiar';
+      cp.addEventListener('click', async () => {
+        const aviso = document.getElementById('plantoes-copiado');
+        try { await navigator.clipboard.writeText(r.texto); aviso.textContent = 'Mensagem copiada.'; }
+        catch { aviso.textContent = 'Não deu para copiar aqui: use "Abrir no WhatsApp".'; }
+        aviso.hidden = false;
+      });
+      acoes.append(wa, cp);
+      const quando = r.noites === 1 ? `${cz.diaSem(r.inicio)} ${cz.data(r.inicio)}` : `${cz.diaSem(r.inicio)} ${cz.data(r.inicio)} a ${cz.diaSem(r.fim)} ${cz.data(r.fim)}`;
+      cz.row(tb, [{ v: quando, cls: 'cz-nw' }, { v: r.noites, cls: 'cz-num' }, r.pets, acoes], r.id);
+    }
   });
 
   dash.draw('tb-estadias', (tb) => {
