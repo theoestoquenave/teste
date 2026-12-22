@@ -26,8 +26,8 @@
   .cz-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
   .cz-chart .domain { stroke: var(--cds-chart-axis); }
   .cz-chart .tick line { stroke: var(--cds-chart-grid); }
-  .cz-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 10px; font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; z-index: 5; }
-  .cz-tip b { font-weight: var(--cds-font-weight-medium); }
+  .cz-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 10px; font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: normal; overflow-wrap: anywhere; max-width: min(320px, calc(100% - 8px)); z-index: 5; }
+  .cz-tip b { font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
   .cz-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .cz-legend span { display: inline-flex; align-items: center; gap: 6px; }
   .cz-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
@@ -673,7 +673,7 @@
             tip.hidden = false;
             const [px, py] = d3.pointer(ev, el);
             const tw = tip.offsetWidth;
-            tip.style.left = Math.min(Math.max(0, px + 12), el.clientWidth - tw) + 'px';
+            tip.style.left = Math.max(0, Math.min(px + 12, el.clientWidth - tw)) + 'px';
             tip.style.top = Math.max(0, py - 10) + 'px';
           })
           .on('pointerleave', () => { tip.hidden = true; });
@@ -1333,7 +1333,7 @@
           for (const t of linhas) { const d = document.createElement('div'); d.textContent = t; tip.appendChild(d); }
           tip.hidden = false;
           const [px, py] = d3.pointer(ev, el);
-          tip.style.left = Math.min(Math.max(0, px + 12), el.clientWidth - tip.offsetWidth) + 'px';
+          tip.style.left = Math.max(0, Math.min(px + 12, el.clientWidth - tip.offsetWidth)) + 'px';
           tip.style.top = Math.max(0, py - 10) + 'px';
         })
         .on('pointerleave', () => { tip.hidden = true; });
