@@ -726,10 +726,12 @@
     const rs = s.data.filter((r) => r.hotel > 0);
     if (!rs.length) return cz.vazio(tb, 5, 'Nenhuma noite de hotel nos próximos 30 dias.');
     const DS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+    const hojeSP = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
     for (const r of rs) {
       const sai = new Date(r.data + 'T12:00:00Z'); sai.setUTCDate(sai.getUTCDate() + 1);
       const dia = DS[new Date(r.data + 'T12:00:00Z').getUTCDay()];
-      const texto = `Oi! Tudo bem? Queria confirmar seu plantão no hotel na noite de ${dia}, ${cz.data(r.data)} para ${cz.data(sai.toISOString().slice(0, 10))}. Consegue confirmar pra mim? Obrigado!`;
+      const quando = r.data === hojeSP ? 'no dia de hoje,' : 'na noite de';
+      const texto = `Oi! Tudo bem? Queria confirmar seu plantão no hotel ${quando} ${dia}, ${cz.data(r.data)} para ${cz.data(sai.toISOString().slice(0, 10))}. Consegue confirmar pra mim? Obrigado!`;
       const acoes = document.createElement('span');
       acoes.className = 'cz-acoes';
       const wa = document.createElement('a');
