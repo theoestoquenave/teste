@@ -53,7 +53,7 @@
   .cz-acoes { display: inline-flex; gap: 6px; flex-wrap: nowrap; }
   a.cz-btn { text-decoration: none; display: inline-block; }
   .cz-wa { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
-  @media print { .cz-acoes { display: none; } }
+  @media print { .cz-acoes, #free-dia { display: none; } }
   .cz-btn-2 { background: transparent; color: var(--color-fg); border-color: var(--color-border-line); }
   .cz-btn:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
   .cz-btn:disabled { opacity: .5; cursor: default; }
@@ -165,6 +165,17 @@
             <tbody data-draw="tb-noites"></tbody>
           </table>
         </div>
+      </div>
+    </div>
+    <div class="cz-card" id="free-dia">
+      <h3>Free no diurno</h3>
+      <p class="cz-muted">Turnos de dia cobertos por free (célula rosa na planilha Escalas hotel), de hoje a 30 dias. ✓ = "ok" na escala. "WhatsApp" abre a confirmação daquele dia já escrita: escolha o contato e envie.</p>
+      <p class="cz-muted" id="dia-copiada" role="status" hidden>Mensagem copiada.</p>
+      <div class="cz-tablewrap">
+        <table data-source="escalas" data-row-key="data">
+          <thead><tr><th data-field="data">Dia</th><th>Dia da semana</th><th data-field="nome">Free</th><th data-field="horario">Horário</th><th>Confirmar com o free</th></tr></thead>
+          <tbody data-draw="tb-free-dia"></tbody>
+        </table>
       </div>
     </div>
     <div class="cz-card" id="estadias">
@@ -726,7 +737,7 @@
     const rs = s.data.filter((r) => r.hotel > 0);
     if (!rs.length) return cz.vazio(tb, 6, 'Nenhuma noite de hotel nos próximos 30 dias.');
     const esc = dash.data('escalas');
-    const escala = new Map(esc.status === 'ok' ? esc.data.map((e) => [e.data, e]) : []);
+    const escala = new Map(esc.status === 'ok' ? esc.data.filter((e) => e.turno !== 'dia').map((e) => [e.data, e]) : []);
     const DS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
     const hojeSP = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
     for (const r of rs) {
@@ -766,6 +777,46 @@
       });
       acoes.append(wa, cp);
       cz.row(tb, [{ v: cz.data(r.data), cls: 'cz-nw' }, cz.diaSem(r.data), { v: r.hotel, cls: 'cz-num' }, r.petsHotel, quem, acoes], r.data);
+    }
+  });
+
+  dash.draw('tb-free-dia', (tb) => {
+    const s = dash.data('escalas');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    const hojeSP = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+    const lim = new Date(hojeSP + 'T12:00:00Z'); lim.setUTCDate(lim.getUTCDate() + 30);
+    const ate = lim.toISOString().slice(0, 10);
+    const rs = s.data.filter((e) => e.turno === 'dia' && e.data >= hojeSP && e.data <= ate);
+    if (!rs.length) return cz.vazio(tb, 5, 'Nenhum turno diurno de free na escala dos próximos 30 dias.');
+    const DS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+    for (const e of rs) {
+      const dia = DS[new Date(e.data + 'T12:00:00Z').getUTCDay()];
+      const primeiro = e.nome.split(/\s+e\s+|\s+/)[0];
+      const quando = e.data === hojeSP ? `no dia de hoje, ${dia}, ${cz.data(e.data)}` : `no dia de ${dia}, ${cz.data(e.data)}`;
+      const texto = `Oi, ${primeiro}! Tudo bem? Queria confirmar seu plantão no hotel ${quando}, das ${e.horario.replace(' às ', ' às ')}. Consegue confirmar pra mim? Obrigado!`;
+      const acoes = document.createElement('span');
+      acoes.className = 'cz-acoes';
+      const wa = document.createElement('a');
+      wa.className = 'cz-btn cz-wa';
+      wa.href = 'https://wa.me/?text=' + encodeURIComponent(texto);
+      wa.target = '_blank';
+      wa.rel = 'noopener';
+      wa.textContent = 'WhatsApp';
+      wa.setAttribute('aria-label', 'Confirmar com o free o diurno de ' + cz.data(e.data) + ' pelo WhatsApp');
+      const cp = document.createElement('button');
+      cp.type = 'button';
+      cp.className = 'cz-btn cz-btn-2';
+      cp.textContent = 'Copiar';
+      cp.setAttribute('aria-label', 'Copiar a confirmação do diurno de ' + cz.data(e.data));
+      cp.addEventListener('click', async () => {
+        const aviso = document.getElementById('dia-copiada');
+        try { await navigator.clipboard.writeText(texto); aviso.textContent = `Mensagem do diurno de ${cz.data(e.data)} copiada.`; }
+        catch { aviso.textContent = 'Não deu para copiar aqui: use o botão WhatsApp.'; }
+        aviso.hidden = false;
+      });
+      acoes.append(wa, cp);
+      cz.row(tb, [{ v: cz.data(e.data), cls: 'cz-nw' }, cz.diaSem(e.data), e.nome + (e.confirmado ? ' ✓' : ''), { v: e.horario, cls: 'cz-nw' }, acoes], e.data);
     }
   });
 

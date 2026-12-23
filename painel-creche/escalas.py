@@ -6,6 +6,8 @@ Uso: python3 -I escalas.py escalas.xlsx saida.json [AAAA-MM-DD]
 - Cada aba é um calendário: uma linha com os dias, seguida das linhas de turnos.
 - Turno da noite: horário que começa às 16h ou depois e termina até as 9h ("Ana (20 as 8h)").
   A noite do dia D é a que começa na tarde/noite de D, a mesma da "noite de hotel" do painel.
+- Turno diurno de free: célula pintada de rosa (ex.: "Ana (8 as 20h)" em fundo rosa) que não é turno da noite.
+  Turnos sem rosa durante o dia são da equipe fixa e não entram.
 - "ok" na célula = confirmado na planilha.
 - Um dia que aparece em duas abas (ex.: 01/01 nas abas de dezembro e janeiro) vale pela aba do próprio mês.
 - Sai só o primeiro nome escrito na planilha e o horário: nada de telefone ou valores.
@@ -31,21 +33,35 @@ def dia(v):
     return None
 
 
+def rosa(c):
+    """Fundo rosa/salmão (ex.: FFFF9C9C): vermelho alto e verde/azul bem mais baixos, mas sem ser vermelho puro."""
+    f = c.fill
+    if not f or f.fill_type != "solid" or f.fgColor is None or f.fgColor.type != "rgb":
+        return False
+    rgb = str(f.fgColor.rgb)[-6:]
+    try:
+        r, g, b = (int(rgb[i:i + 2], 16) for i in (0, 2, 4))
+    except ValueError:
+        return False
+    return r >= 0xE0 and 0x50 <= g <= 0xD0 and 0x50 <= b <= 0xE0 and r - g >= 0x28
+
+
 def linha_de_dias(r):
     cel = [c for c in r if c is not None and str(c).strip() != ""]
     return bool(cel) and all(dia(c) is not None for c in cel)
 
 
 achados = {}  # data -> (do_proprio_mes, [turnos])
-wb = openpyxl.load_workbook(ENT, data_only=True, read_only=True)
+wb = openpyxl.load_workbook(ENT, data_only=True)
 for ws in wb.worksheets:
     m = re.match(r"^\s*([A-Za-zçÇ]+)\s+(\d{2}|\d{4})\s*$", ws.title)
     if not m or m.group(1)[:3].lower() not in MESES:
         continue
     mes, ano = MESES[m.group(1)[:3].lower()], int(m.group(2)) % 100 + 2000
-    rows = [list(r) for r in ws.iter_rows(values_only=True)]
+    rows = [list(r) for r in ws.iter_rows()]
     cols, desloc, ultimo = {}, None, None
-    for r in rows:
+    for cr in rows:
+        r = [c.value for c in cr]
         if linha_de_dias(r):
             cols = {}
             for i, c in enumerate(r):
@@ -73,27 +89,32 @@ for ws in wb.worksheets:
             if not h:
                 continue
             ini, fim = int(h.group(1)), int(h.group(2))
-            if not (ini >= 16 and fim <= 9):
+            if ini >= 16 and fim <= 9:
+                turno_tipo = "noite"
+            elif rosa(cr[i]):
+                turno_tipo = "dia"
+            else:
                 continue
             nome = t[:h.start()].strip(" -:") or "(sem nome)"
             data, proprio = cols[i]
-            ant = achados.get(data)
+            chave = (data, turno_tipo)
+            ant = achados.get(chave)
             turno = {"nome": nome, "horario": f"{ini}h às {fim}h", "confirmado": bool(re.search(r"\bok\b", t[h.end():], re.I))}
             if ant is None or (proprio and not ant[0]):
-                achados[data] = (proprio, [turno])
+                achados[chave] = (proprio, [turno])
             elif ant[0] == proprio:
                 ant[1].append(turno)
 
 linhas = []
-for data in sorted(achados):
+for data, tipo in sorted(achados):
     if data < HOJE - dt.timedelta(days=7):
         continue
-    ts = achados[data][1]
-    linhas.append({"data": data.isoformat(), "nome": " e ".join(t["nome"] for t in ts),
+    ts = achados[(data, tipo)][1]
+    linhas.append({"data": data.isoformat(), "turno": tipo, "nome": " e ".join(t["nome"] for t in ts),
                    "horario": " / ".join(t["horario"] for t in ts), "confirmado": all(t["confirmado"] for t in ts)})
 meta = [
-    {"label": "Origem", "value": "Google Drive: 'Escalas hotel.xlsx' (turnos da noite)"},
+    {"label": "Origem", "value": "Google Drive: 'Escalas hotel.xlsx' (turnos da noite e turnos diurnos de free, em rosa)"},
     {"label": "Gerado em", "value": dt.datetime.now(dt.timezone.utc).isoformat()},
 ]
 json.dump({"rows": linhas, "meta": meta}, open(OUT, "w"), ensure_ascii=False)
-print("noites com escala:", len(linhas), "de", linhas[0]["data"] if linhas else "-", "a", linhas[-1]["data"] if linhas else "-", file=sys.stderr)
+print("noites:", sum(x["turno"] == "noite" for x in linhas), "dias de free:", sum(x["turno"] == "dia" for x in linhas), "de", linhas[0]["data"] if linhas else "-", "a", linhas[-1]["data"] if linhas else "-", file=sys.stderr)
