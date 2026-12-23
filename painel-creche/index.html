@@ -157,11 +157,11 @@
       </div>
       <div class="cz-card" id="noites-hotel">
         <h3>Noites com hotel</h3>
-        <p class="cz-muted">"WhatsApp" abre a conversa com a confirmação daquela noite já escrita: escolha o contato do free e envie. "Copiar" copia o texto. O painel não guarda o telefone de ninguém.</p>
+        <p class="cz-muted">"Free da noite" vem da planilha Escalas hotel do Drive, atualizada todo dia (✓ = "ok" na escala). "WhatsApp" abre a conversa com a confirmação daquela noite já escrita, com o nome do free: escolha o contato e envie. "Copiar" copia o texto. O painel não guarda o telefone de ninguém.</p>
         <p class="cz-muted" id="noite-copiada" role="status" hidden>Mensagem copiada.</p>
         <div class="cz-tablewrap cz-tall">
           <table data-source="proximos" data-row-key="data">
-            <thead><tr><th data-field="data">Noite</th><th>Dia</th><th class="cz-num" data-field="hotel">Pets</th><th data-field="petsHotel">Quem</th><th>Confirmar com o free</th></tr></thead>
+            <thead><tr><th data-field="data">Noite</th><th>Dia</th><th class="cz-num" data-field="hotel">Pets</th><th data-field="petsHotel">Quem</th><th>Free da noite</th><th>Confirmar com o free</th></tr></thead>
             <tbody data-draw="tb-noites"></tbody>
           </table>
         </div>
@@ -724,14 +724,26 @@
     tb.replaceChildren();
     if (s.status !== 'ok') return;
     const rs = s.data.filter((r) => r.hotel > 0);
-    if (!rs.length) return cz.vazio(tb, 5, 'Nenhuma noite de hotel nos próximos 30 dias.');
+    if (!rs.length) return cz.vazio(tb, 6, 'Nenhuma noite de hotel nos próximos 30 dias.');
+    const esc = dash.data('escalas');
+    const escala = new Map(esc.status === 'ok' ? esc.data.map((e) => [e.data, e]) : []);
     const DS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
     const hojeSP = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
     for (const r of rs) {
       const sai = new Date(r.data + 'T12:00:00Z'); sai.setUTCDate(sai.getUTCDate() + 1);
       const dia = DS[new Date(r.data + 'T12:00:00Z').getUTCDay()];
       const quando = r.data === hojeSP ? 'no dia de hoje,' : 'na noite de';
-      const texto = `Oi! Tudo bem? Queria confirmar seu plantão no hotel ${quando} ${dia}, ${cz.data(r.data)} para ${cz.data(sai.toISOString().slice(0, 10))}. Consegue confirmar pra mim? Obrigado!`;
+      const e = escala.get(r.data);
+      const primeiro = e ? e.nome.split(/\s+e\s+|\s+/)[0] : '';
+      const quem = document.createElement('span');
+      if (e) {
+        quem.textContent = e.nome + (e.confirmado ? ' ✓' : '');
+        quem.title = e.horario + (e.confirmado ? ' · confirmado na escala' : ' · ainda sem "ok" na escala');
+      } else {
+        quem.textContent = esc.status === 'ok' ? 'sem escala' : '—';
+        quem.className = 'cz-muted';
+      }
+      const texto = `Oi${primeiro ? ', ' + primeiro : ''}! Tudo bem? Queria confirmar seu plantão no hotel ${quando} ${dia}, ${cz.data(r.data)} para ${cz.data(sai.toISOString().slice(0, 10))}. Consegue confirmar pra mim? Obrigado!`;
       const acoes = document.createElement('span');
       acoes.className = 'cz-acoes';
       const wa = document.createElement('a');
@@ -753,7 +765,7 @@
         aviso.hidden = false;
       });
       acoes.append(wa, cp);
-      cz.row(tb, [{ v: cz.data(r.data), cls: 'cz-nw' }, cz.diaSem(r.data), { v: r.hotel, cls: 'cz-num' }, r.petsHotel, acoes], r.data);
+      cz.row(tb, [{ v: cz.data(r.data), cls: 'cz-nw' }, cz.diaSem(r.data), { v: r.hotel, cls: 'cz-num' }, r.petsHotel, quem, acoes], r.data);
     }
   });
 
