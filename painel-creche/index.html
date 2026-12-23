@@ -762,7 +762,7 @@
         if (!(r.hotel > 0) || r.data < hoje) continue;
         const e = noite.get(r.data);
         const dia = DS[new Date(r.data + 'T12:00:00Z').getUTCDay()];
-        const quando = r.data === hoje ? 'no dia de hoje,' : 'na noite de';
+        const quando = r.data === hoje ? 'na noite de hoje,' : 'na noite de';
         out.push({ id: r.data + '-2noite', data: r.data, ordem: 2, turno: 'Noite', horario: e ? e.horario : '', nome: e ? e.nome : '', confirmado: !!(e && e.confirmado), pets: r.hotel, texto: msg(e, `${quando} ${dia}, ${br(r.data)} para ${br(mais1(r.data))}`) });
       }
       return out.sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : a.ordem - b.ordem));
