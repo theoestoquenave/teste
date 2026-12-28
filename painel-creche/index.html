@@ -50,6 +50,10 @@
   .cz-tools { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
   .cz-tools input { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); min-width: 0; flex: 1 1 180px; max-width: 320px; }
   .cz-btn { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 12px; border-radius: var(--cds-radius); border: 1px solid var(--color-fg); background: var(--color-fg); color: var(--color-bg); cursor: pointer; }
+  .cz-pago { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+  .cz-pago small { font-size: 11px; white-space: nowrap; }
+  .cz-ok-t { color: var(--color-ok); }
+  .cz-bad-t { color: var(--color-bad); }
   .cz-acoes { display: inline-flex; gap: 6px; flex-wrap: nowrap; }
   a.cz-btn { text-decoration: none; display: inline-block; }
   .cz-wa { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
@@ -187,7 +191,7 @@
     </div>
     <div class="cz-card" id="entradas">
       <h3>Recebimento de cada entrada</h3>
-      <p class="cz-muted">Uma linha por estadia, no dia da primeira diária. Marque cada passo quando for feito: fica salvo para toda a equipe. Aparecem os pets que estão no hotel agora, as entradas dos próximos 14 dias e as dos últimos 7 dias que ainda têm passo pendente. "Em aberto no TecPet" soma as faturas não pagas do tutor, para conferir o passo "Diárias pagas".</p>
+      <p class="cz-muted">Uma linha por estadia, no dia da primeira diária. Marque cada passo quando for feito: fica salvo para toda a equipe. Aparecem os pets que estão no hotel agora, as entradas dos próximos 14 dias e as dos últimos 7 dias que ainda têm passo pendente. "Diárias pagas" é marcado sozinho quando todas as diárias da estadia estão pagas no TecPet (atualizado todo dia de manhã); embaixo aparece quantas estão pagas e quanto falta. Se o tutor pagou hoje e ainda não aparece, marque à mão. "Em aberto no TecPet" soma todas as faturas não pagas do tutor.</p>
       <p class="cz-muted cz-bad" id="entradas-erro" hidden>Não foi salvo: só quem pode editar o painel consegue marcar os passos.</p>
       <div class="cz-tablewrap">
         <table data-source="entradas" data-row-key="id">
@@ -824,10 +828,10 @@
   const CZ_PASSO_NOME = { vacinas: 'Vacinas e antipulgas', checklist: 'Check-list assinado', contrato: 'Contrato assinado', pago: 'Diárias pagas' };
 
   dash.calc('entradas', {
-    inputs: ['estadias', 'faturas', 'entradas_check'],
+    inputs: ['estadias', 'faturas', 'entradas_check', 'agenda'],
     title: 'Entradas no hotel e passos do recebimento',
     description: 'Pets hospedados agora, estadias que começam nos próximos 14 dias e as dos últimos 7 dias com passo pendente, com os passos marcados pela equipe e o total em aberto do tutor nas faturas.',
-    fn: (estadias, faturas, marcados) => {
+    fn: (estadias, faturas, marcados, agenda) => {
       const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
       const soma = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
       const INICIO = '2026-12-21'; // dia em que a regra de recebimento começou: entradas anteriores não aparecem
@@ -839,6 +843,14 @@
         const v = +f.aberto || 0;
         if (v > 0) aberto.set(String(f.clienteId), (aberto.get(String(f.clienteId)) || 0) + v);
       }
+      const fat = new Map(faturas.map((f) => [String(f.id), f]));
+      const diarias = new Map(); // clienteId|pet -> diárias de hotel (agenda) com a fatura de cada uma
+      for (const a of agenda || []) {
+        if (a.cancelado || a.tipo !== 'Hotel') continue;
+        const k = `${a.clienteId}|${String(a.pet ?? '').trim()}`;
+        if (!diarias.has(k)) diarias.set(k, []);
+        diarias.get(k).push(a);
+      }
       const marc = new Map(marcados.map((m) => [m.id, m]));
       const rows = [];
       for (const e of estadias) {
@@ -848,8 +860,20 @@
         const m = marc.get(docId) || {};
         const r = { id: e.id, docId, entrada: e.entrada, saida: e.saida, hospedado, pet: e.pet, cliente: e.cliente, noites: +e.noites || 0,
           abertoCliente: Math.round((aberto.get(String(e.clienteId)) || 0) * 100) / 100 };
+        // Diárias pagas no TecPet: cada diária da estadia tem sua fatura; conta as que estão pagas.
+        const ds = (diarias.get(`${e.clienteId}|${String(e.pet ?? '').trim()}`) || []).filter((a) => a.data >= e.entrada && a.data < (e.saida || e.entrada));
+        let pagas = 0, abertoEst = 0;
+        for (const a of ds) {
+          const f = a.faturaId ? fat.get(String(a.faturaId)) : null;
+          if (f && f.status === 'Paga') pagas++;
+          else if (f) abertoEst += +f.aberto || 0;
+        }
+        r.diarias = ds.length; r.diariasPagas = pagas; r.abertoEstadia = Math.round(abertoEst * 100) / 100;
+        r.pagoTecpet = ds.length > 0 && pagas === ds.length;
         let feitos = 0;
         for (const k of CZ_PASSOS) { r[k] = m['p_' + k] === true; if (r[k]) feitos++; }
+        r.pagoManual = r.pago;
+        if (r.pagoTecpet && !r.pago) { r.pago = true; feitos++; }
         r.feitos = feitos;
         if (hospedado || e.entrada >= hoje || feitos < CZ_PASSOS.length) rows.push(r);
       }
@@ -863,7 +887,7 @@
     try {
       const db = await claude.use('db');
       const doc = { estadia: r.id, pet: r.pet, entrada: r.entrada, atualizadoEm: new Date().toISOString() };
-      for (const k of CZ_PASSOS) doc['p_' + k] = k === passo ? valor : r[k] === true;
+      for (const k of CZ_PASSOS) doc['p_' + k] = k === passo ? valor : (k === 'pago' ? r.pagoManual : r[k]) === true;
       await db.doc(`data/hotel/entradas/${r.docId}`).set(doc);
     } catch (err) {
       salvo = false;
@@ -886,7 +910,26 @@
         i.checked = r[k];
         i.setAttribute('aria-label', `${CZ_PASSO_NOME[k]}: ${r.pet}`);
         i.addEventListener('change', () => czSalvarPasso(r, k, i.checked, i));
-        return { v: i, cls: 'cz-chk' };
+        if (k !== 'pago') return { v: i, cls: 'cz-chk' };
+        const box = document.createElement('span');
+        box.className = 'cz-pago';
+        const info = document.createElement('small');
+        if (r.pagoTecpet) {
+          i.checked = true; i.setAttribute('aria-disabled', 'true'); i.style.cursor = 'default';
+          i.addEventListener('click', (ev) => ev.preventDefault());
+          i.title = 'Todas as diárias desta estadia estão pagas no TecPet';
+          info.textContent = `TecPet: ${r.diarias}/${r.diarias}`;
+          info.className = 'cz-ok-t';
+        } else if (r.diarias) {
+          info.textContent = `TecPet: ${r.diariasPagas}/${r.diarias}` + (r.abertoEstadia > 0 ? ` · falta ${cz.brl.format(r.abertoEstadia)}` : '');
+          info.className = 'cz-bad-t';
+          i.title = 'Ainda há diárias desta estadia sem pagamento no TecPet. Marque só se o pagamento foi feito hoje e ainda não aparece.';
+        } else {
+          info.textContent = 'TecPet: sem diárias';
+          info.className = 'cz-muted';
+        }
+        box.append(i, info);
+        return { v: box, cls: 'cz-chk' };
       });
       const quando = r.entrada === hoje ? 'hoje' : cz.diaSem(r.entrada);
       const nome = document.createElement('span');
