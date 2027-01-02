@@ -1334,11 +1334,11 @@
     for (const r of rs) cz.row(tb, [{ v: cz.mesCurto(r.mes), cls: 'cz-nw' }, r.planilha, r.profissional, { v: brlc(r.valor), cls: 'cz-num' }, r.quando ? (/^\d{4}-\d{2}-\d{2}$/.test(r.quando) ? 'semana de ' + cz.data(r.quando) : r.quando) : '—', r.detalhe], r.id);
   });
 
-  // ---------- metas 2027 (metas definidas pelo Theo; 2026 vem das faturas quando ainda estão no painel) ----------
+  // ---------- metas 2027 (metas definidas pelo Theo; 2026 fechado, faturas válidas pelo mês de vencimento, lidas em 02/01/2027) ----------
   const MT = {
     hotel: [16250, 10400, 6900, 10050, 5500, 5500, 21350, 6400, 5500, 8350, 10400, 27400],
     creche: [5500, 5500, 5500, 5500, 5500, 5500, 6500, 5500, 5500, 5500, 5500, 4500],
-    real2026: [17620, 11297, 7475, 10892.5, 5235, 8619.7, 28540.5, 10550, 9495, 12243, 18813.75, null],
+    real2026: [17620, 11297, 7475, 10892.5, 5235, 8619.7, 28540.5, 10550, 9495, 12243, 18813.75, 31574],
     nomes: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'],
     curtos: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
     FIXO: 10000, MIN: 11000, ANO: 200000,
@@ -1361,7 +1361,7 @@
         const faturado = f ? Math.round(f.total * 100) / 100 : 0;
         return {
           mes: `2027-${mm}`, nome: MT.nomes[i], metaHotel, metaCreche, meta, acumulado,
-          real2026: r26 ? Math.round(r26.total * 100) / 100 : MT.real2026[i],
+          real2026: MT.real2026[i] ?? (r26 ? Math.round(r26.total * 100) / 100 : null),
           faturado, faturadoHotel: f ? f.hotel : 0, faturadoCreche: f ? f.creche : 0, pago: f ? f.pago : 0,
           pctMeta: Math.round((faturado / meta) * 1000) / 10, minimo: meta <= MT.MIN,
         };
